@@ -71,13 +71,6 @@ export class BenefitsComponent {
       iconColor: 'text-orange-600'
     },
     {
-      icon: 'pi pi-search',
-      title: 'Comparador de precios',
-      description: 'Busca productos y compara precios desde el chat. Encuentra la mejor oferta sin salir de WhatsApp.',
-      bgColor: 'bg-cyan-100',
-      iconColor: 'text-cyan-600'
-    },
-    {
       icon: 'pi pi-clock',
       title: 'Recordatorios personalizados',
       description: 'Programa recordatorios para pagos de servicios, deudas o cualquier compromiso financiero.',
@@ -90,13 +83,6 @@ export class BenefitsComponent {
       description: 'Cada semana recibe un resumen completo de tus finanzas directo a tu WhatsApp.',
       bgColor: 'bg-amber-100',
       iconColor: 'text-amber-600'
-    },
-    {
-      icon: 'pi pi-tag',
-      title: 'Ofertas y descuentos',
-      description: 'Accede a ofertas exclusivas y descuentos en comercios aliados por ser usuario de Mia.',
-      bgColor: 'bg-rose-100',
-      iconColor: 'text-rose-600'
     }
   ];
 }

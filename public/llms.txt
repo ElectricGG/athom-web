@@ -12,7 +12,6 @@ https://miabot.app
 - Presupuestos mensuales
 - Recordatorios de pagos
 - Reportes financieros y gráficos interactivos
-- Comparador de precios en tiendas
 - Metas de ahorro
 - Vinculación con email (Outlook/Gmail) para detectar consumos automáticamente
 - Dashboard web con exportación a Excel
@@ -21,8 +20,6 @@ https://miabot.app
 ## Planes
 - Gratis: 50 mensajes/semana, funciones básicas
 - Premium: S/ 4.90/mes - Uso extendido, memoria inteligente, reportes avanzados
-- Max: S/ 9.90/mes - Todas las funciones, agente de compras, predicción de compras
-
 ## Tecnología
 - Bot: WhatsApp Business API
 - IA: Google Gemini para procesamiento de lenguaje natural y visión

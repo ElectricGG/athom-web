@@ -15,7 +15,7 @@ export class FaqComponent {
     },
     {
       question: '¿Qué diferencia hay entre los planes?',
-      answer: 'Tenemos 2 planes disponibles: El plan Gratis incluye registro de gastos por texto, reportes básicos y 50 mensajes semanales. El plan Premium (S/ 4.90/mes - precio de lanzamiento) agrega registro por foto y audio, reportes exportables, memoria inteligente, búsqueda de precios y miembros familiares. Pronto lanzaremos el plan Max con agente de compras inteligente.'
+      answer: 'Tenemos 2 planes disponibles: El plan Gratis incluye registro de gastos por texto, reportes básicos y 50 mensajes semanales. El plan Premium (S/ 4.90/mes - precio de lanzamiento) agrega registro por foto y audio, reportes exportables, memoria inteligente y miembros familiares.'
     },
     {
       question: '¿Funciona con audios e imágenes?',

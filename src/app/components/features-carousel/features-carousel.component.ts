@@ -143,53 +143,6 @@ export class FeaturesCarouselComponent implements OnInit, OnDestroy {
       bgGradient: 'from-slate-50 to-gray-100',
       tabActiveBg: 'bg-slate-200',
       tabActiveText: 'text-slate-700'
-    },
-    {
-      id: 'productos',
-      icon: 'pi pi-search',
-      label: 'Precios',
-      badgeBg: 'bg-cyan-100',
-      badgeText: 'text-cyan-700',
-      title: 'Busca y compara precios al instante',
-      description: 'Pregunta por cualquier producto o envía tu lista de compras completa. Mia compara precios en múltiples tiendas por ti.',
-      bullets: [
-        { icon: 'pi pi-search', iconColor: 'text-cyan-500', text: 'Búsqueda individual o por lista de compras' },
-        { icon: 'pi pi-shop', iconColor: 'text-cyan-500', text: 'Compara precios en Plaza Vea, Metro, Tottus y más' },
-        { icon: 'pi pi-link', iconColor: 'text-cyan-500', text: 'Links directos para comprar' }
-      ],
-      chatTitle: 'Ejemplos de búsqueda',
-      chatExamples: [
-        { message: '¿Dónde compro pañales Huggies más baratos?', response: '🔍 Encontré 5 resultados:\n\n🏷️ Plaza Vea: S/ 62.90\n🏷️ Tottus: S/ 65.50\n🏷️ Wong: S/ 68.00' },
-        { message: 'Compara mi lista: leche gloria, arroz 5kg, aceite primor, pañales Huggies XG', response: '📊 Comparación de precios:\n\n🏪 Plaza Vea (4/4)\n• Leche Gloria 1L — S/ 4.50\n• Arroz Costeño 5kg — S/ 17.90\n• Aceite Primor — S/ 9.10\n• Pañales Huggies XG — S/ 72.90\n\n🏪 Tottus (4/4)\n• Leche Gloria 1L — S/ 4.30\n• Arroz Tottus 5kg — S/ 17.50\n...' }
-      ],
-      extraChat: '💡 Te quedan 12 búsquedas este mes',
-      extraChatStyle: 'alert',
-      bgGradient: 'from-cyan-50 to-teal-50',
-      tabActiveBg: 'bg-cyan-100',
-      tabActiveText: 'text-cyan-700'
-    },
-    {
-      id: 'agente-compras',
-      icon: 'pi pi-shopping-cart',
-      label: 'Agente de Compras',
-      badgeBg: 'bg-amber-100',
-      badgeText: 'text-amber-700',
-      title: 'Tu agente de compras inteligente',
-      description: 'Mia recuerda cada compra, predice cuándo necesitarás recomprar y te avisa cuando encuentra mejores precios. Exclusivo del Plan Max.',
-      bullets: [
-        { icon: 'pi pi-history', iconColor: 'text-amber-500', text: 'Historial detallado de compras por producto' },
-        { icon: 'pi pi-chart-line', iconColor: 'text-amber-500', text: 'Predicción inteligente de próximas compras' },
-        { icon: 'pi pi-bell', iconColor: 'text-amber-500', text: 'Alertas automáticas cuando bajan los precios' },
-        { icon: 'pi pi-bolt', iconColor: 'text-amber-500', text: 'Rastreo continuo de precios en internet' }
-      ],
-      chatTitle: 'Agente de compras en acción',
-      chatExamples: [
-        { response: '🔔 ¡Alerta! Encontré pañales Huggies XXG en Tottus a S/ 69.90 (-12% vs tu último precio). Estimamos que necesitarás comprar en ~5 días.' },
-        { message: 'Compré pañales Huggies XXG en Tottus por 69.90', response: '✅ Gasto registrado: S/ 69.90 en Supermercado\n\n🛒 Compra guardada: Pañales Huggies XXG\n📍 Tottus — S/ 69.90\n📊 Tu precio anterior: S/ 79.00\n✅ ¡Ahorraste S/ 9.10 gracias a la alerta!' }
-      ],
-      bgGradient: 'from-amber-50 to-orange-50',
-      tabActiveBg: 'bg-amber-100',
-      tabActiveText: 'text-amber-700'
     }
   ];
 
