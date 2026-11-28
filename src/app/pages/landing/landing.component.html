@@ -2,35 +2,26 @@
 <main>
   <app-hero />
   <app-how-it-works />
-  <app-features-carousel />
+  <app-funciones />
   <app-dashboard-preview />
   <app-benefits />
-  <!-- <app-video-demo /> -->
   <app-pricing />
   <app-faq />
 
-  <!-- Sobre MiaBot - SEO y verificación -->
-  <section class="bg-gray-50 py-16 px-4">
-    <div class="max-w-4xl mx-auto">
-      <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6 text-center">Sobre MiaBot</h2>
-      <p class="text-lg text-gray-700 leading-relaxed mb-6">
-        <strong>MiaBot</strong> es un asistente financiero personal que funciona a través de WhatsApp.
-        Permite a los usuarios registrar y gestionar sus gastos, ingresos, presupuestos y metas de
-        ahorro enviando mensajes de texto, audios o fotos de boletas. Utiliza inteligencia artificial
-        para categorizar automáticamente cada transacción y ofrecer reportes detallados.
-      </p>
-      <p class="text-lg text-gray-700 leading-relaxed mb-6">
-        MiaBot también ofrece integración opcional con tu cuenta de correo electrónico (Gmail u Outlook)
-        para detectar automáticamente notificaciones de consumo bancario y transacciones, ayudándote a
-        registrar gastos sin esfuerzo. Todos los datos son privados y nunca se comparten con terceros.
-      </p>
-      <p class="text-lg text-gray-700 leading-relaxed">
-        La aplicación incluye un panel web complementario con gráficos interactivos, exportación a Excel
-        y recordatorios de pagos. Disponible para usuarios de
-        WhatsApp en Perú y Latinoamérica.
-      </p>
+  <!-- Cierre -->
+  <section class="bg-hoja text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-20 lg:py-24 flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+      <h2 class="font-display font-extrabold tracking-[-0.025em] leading-[1.05] text-4xl sm:text-5xl max-w-2xl">
+        Tu primer gasto lo anotas hoy.
+      </h2>
+      <a routerLink="/register"
+         class="inline-flex items-center justify-center gap-2.5 self-start lg:self-auto rounded-xl bg-white text-hoja-oscuro
+                hover:bg-hoja-suave font-semibold text-lg px-7 py-4 transition-colors
+                focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+        <i class="pi pi-whatsapp text-xl" aria-hidden="true"></i>
+        Crear cuenta gratis
+      </a>
     </div>
   </section>
-
 </main>
 <app-footer />

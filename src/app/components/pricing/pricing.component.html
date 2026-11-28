@@ -1,124 +1,82 @@
-<section class="py-16 md:py-24 px-4 bg-white" id="planes">
-  <div class="max-w-6xl mx-auto">
-    <div class="text-center mb-12 md:mb-16">
-      <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-        Elige tu plan
+<section id="planes" class="bg-niebla text-tinta scroll-mt-20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-20 lg:py-28">
+    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <h2 class="font-display font-extrabold tracking-[-0.025em] leading-[1.05] text-4xl sm:text-5xl max-w-2xl">
+        Empieza gratis. Pasa a Premium si lo necesitas.
       </h2>
-      <p class="text-lg text-gray-600 max-w-2xl mx-auto">
-        Comienza gratis y mejora cuando lo necesites
-      </p>
-    </div>
 
-    <div class="flex justify-center mb-10 w-full">
-      <div class="bg-gray-100 p-1 rounded-full inline-flex">
-        <button (click)="togglePlan(false)"
-          [ngClass]="!isAnnual ? 'bg-white shadow text-gray-900' : 'text-gray-500 hover:text-gray-700'"
-          class="px-6 py-2 rounded-full text-sm font-medium transition-all duration-200">
+      <div class="inline-flex self-start md:self-auto rounded-full bg-white p-1 border border-tinta/10" role="group" aria-label="Forma de pago">
+        <button type="button" (click)="togglePlan(false)" [attr.aria-pressed]="!isAnnual"
+                class="rounded-full px-5 py-2 text-sm font-semibold transition-colors"
+                [class]="!isAnnual ? 'bg-tinta text-white' : 'text-gris hover:text-tinta'">
           Mensual
         </button>
-        <button (click)="togglePlan(true)"
-          [ngClass]="isAnnual ? 'bg-white shadow text-gray-900' : 'text-gray-500 hover:text-gray-700'"
-          class="px-6 py-2 rounded-full text-sm font-medium transition-all duration-200 flex items-center gap-2">
-          Anual
-          <span class="bg-green-100 text-green-700 text-[10px] sm:text-xs px-2 py-0.5 rounded-full font-bold">Ahorra
-            hasta 24%</span>
+        <button type="button" (click)="togglePlan(true)" [attr.aria-pressed]="isAnnual"
+                class="rounded-full px-5 py-2 text-sm font-semibold transition-colors"
+                [class]="isAnnual ? 'bg-tinta text-white' : 'text-gris hover:text-tinta'">
+          Anual, ahorras 20 %
         </button>
       </div>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-6 max-w-4xl mx-auto">
-      <!-- Plan Gratis -->
-      <div data-aos="fade-up" data-aos-duration="800"
-        class="bg-white rounded-2xl border-2 border-gray-200 p-6 md:p-8 shadow-sm hover:shadow-md transition-shadow">
-        <div class="text-center mb-6">
-          <h3 class="text-xl font-bold text-gray-900 mb-2">Plan Gratis</h3>
-          <div class="flex items-baseline justify-center gap-1">
-            <span class="text-4xl font-bold text-gray-900">S/ 0</span>
-            <span class="text-gray-500">/mes</span>
-          </div>
-          <p class="text-sm text-gray-500 mt-2">Hasta 50 mensajes por semana</p>
-        </div>
+    <div class="mt-12 grid gap-5 md:grid-cols-2">
+      <!-- Gratis -->
+      <div class="rounded-2xl bg-white border border-tinta/10 p-7 sm:p-9 flex flex-col">
+        <h3 class="text-xl font-semibold">Gratis</h3>
+        <p class="mt-4 flex items-baseline gap-1.5">
+          <span class="font-display font-extrabold text-5xl tracking-[-0.03em]">S/ 0</span>
+        </p>
+        <p class="mt-2 text-gris">Hasta 50 mensajes por semana.</p>
 
-        <ul class="space-y-4 mb-8 text-left">
+        <ul class="mt-8 space-y-3 flex-1">
           @for (feature of freeFeatures; track feature) {
-          <li class="flex items-start gap-3">
-            <i class="pi pi-check text-green-500 text-lg mt-0.5"></i>
-            <span class="text-gray-700">{{ feature }}</span>
-          </li>
+            <li class="flex gap-3">
+              <i class="pi pi-check text-hoja mt-1" aria-hidden="true"></i>
+              <span>{{ feature }}</span>
+            </li>
           }
         </ul>
 
-        <a routerLink="/register" class="block">
-          <p-button label="Empezar gratis" severity="secondary" [outlined]="true"
-            styleClass="w-full py-3 text-base font-semibold" />
+        <a routerLink="/register"
+           class="mt-9 block text-center rounded-xl border border-tinta/20 hover:border-tinta/40 font-semibold py-3.5 transition-colors">
+          Crear cuenta gratis
         </a>
       </div>
 
-      <!-- Plan Premium -->
-      <div data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200"
-        class="relative bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl border-2 border-green-500 p-6 md:p-8 shadow-lg">
-        <!-- Badge -->
-        <div class="absolute -top-4 left-1/2 -translate-x-1/2">
-          <span
-            class="bg-green-500 text-white px-4 py-1.5 rounded-full text-sm font-bold shadow-lg flex items-center gap-2 whitespace-nowrap">
-            <i class="pi pi-star-fill text-yellow-300"></i>
-            Más popular
-          </span>
-        </div>
+      <!-- Premium -->
+      <div class="rounded-2xl bg-white border-2 border-hoja p-7 sm:p-9 flex flex-col">
+        <h3 class="text-xl font-semibold">Premium</h3>
+        <p class="mt-4 flex items-baseline gap-1.5">
+          <span class="font-display font-extrabold text-5xl tracking-[-0.03em] tabular-nums">S/ {{ isAnnual ? '46.90' : '4.90' }}</span>
+          <span class="text-gris">{{ isAnnual ? 'al año' : 'al mes' }}</span>
+        </p>
+        <p class="mt-2 text-gris">
+          {{ isAnnual ? 'Equivale a S/ 3.90 al mes.' : 'Precio de lanzamiento.' }}
+        </p>
 
-        <div class="text-center mb-6 mt-4">
-          <h3 class="text-xl font-bold text-gray-900 mb-2">Plan Premium</h3>
-          <div class="flex items-baseline justify-center gap-1 transition-all duration-300">
-            <span class="text-4xl font-bold text-green-600">S/ {{ isAnnual ? '46.90' : '4.90' }}</span>
-            <span class="text-gray-500">{{ isAnnual ? '/año' : '/mes' }}</span>
-          </div>
-          <p class="text-sm text-green-600 mt-2 font-medium h-5">
-            <span *ngIf="isAnnual">S/ 3.90 al mes, facturado anualmente</span>
-            <span *ngIf="!isAnnual">Precio de lanzamiento</span>
-          </p>
-        </div>
-
-        <ul class="space-y-4 mb-6 text-left">
+        <ul class="mt-8 space-y-3 flex-1">
           @for (feature of premiumFeatures; track feature) {
-          <li class="flex items-start gap-3">
-            <i class="pi pi-check-circle text-green-600 text-lg mt-0.5 shadow-sm rounded-full"></i>
-            <span class="text-gray-800">{{ feature }}</span>
-          </li>
+            <li class="flex gap-3">
+              <i class="pi pi-check text-hoja mt-1" aria-hidden="true"></i>
+              <span>{{ feature }}</span>
+            </li>
           }
         </ul>
 
-        <!-- Bonus section -->
-        <!-- <div class="bg-white/60 rounded-xl p-4 mb-6 border border-green-200">
-          <p class="text-sm font-semibold text-green-700 mb-2">
-            <i class="pi pi-gift mr-2"></i>Beneficios exclusivos:
-          </p>
-          <ul class="space-y-2">
-            <li class="flex items-start gap-2 text-sm text-gray-600">
-              <i class="pi pi-sparkles text-green-500 mt-0.5"></i>
-              <span>Ofertas y descuentos premium (disponible en Perú)</span>
-            </li>
-          </ul>
-        </div> -->
-
         @if (isLoggedIn) {
-          <p-button label="Pasar a Premium" icon="pi pi-star" severity="success"
-            styleClass="w-full py-3 text-base font-semibold shadow-lg shadow-green-500/30"
-            [loading]="isCheckingOut" (click)="obtenerPremium()" />
+          <button type="button" (click)="obtenerPremium()" [disabled]="isCheckingOut"
+                  class="mt-9 rounded-xl bg-hoja hover:bg-hoja-oscuro disabled:opacity-60 text-white font-semibold py-3.5 transition-colors">
+            {{ isCheckingOut ? 'Abriendo el pago…' : 'Pasar a Premium' }}
+          </button>
         } @else {
-          <a routerLink="/register" class="block">
-            <p-button label="Pasar a Premium" icon="pi pi-star" severity="success"
-              styleClass="w-full py-3 text-base font-semibold shadow-lg shadow-green-500/30" />
+          <a routerLink="/register"
+             class="mt-9 block text-center rounded-xl bg-hoja hover:bg-hoja-oscuro text-white font-semibold py-3.5 transition-colors">
+            Pasar a Premium
           </a>
         }
       </div>
     </div>
 
-    <!-- Guarantee -->
-    <div class="text-center mt-10">
-      <div class="inline-flex items-center gap-2 text-gray-500 text-sm">
-        <i class="pi pi-shield text-green-500"></i>
-        <span>Cancela cuando quieras, sin compromisos</span>
-      </div>
-    </div>
+    <p class="mt-6 text-sm text-gris">Puedes cancelar Premium cuando quieras.</p>
   </div>
 </section>

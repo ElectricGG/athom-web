@@ -1,14 +1,12 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ButtonModule } from 'primeng/button';
-import { CommonModule } from '@angular/common';
 import { AuthService } from '../../services/auth.service';
 import { SuscripcionService } from '../../services/suscripcion.service';
 
 @Component({
   selector: 'app-pricing',
   standalone: true,
-  imports: [RouterLink, ButtonModule, CommonModule],
+  imports: [RouterLink],
   templateUrl: './pricing.component.html'
 })
 export class PricingComponent {
@@ -31,20 +29,19 @@ export class PricingComponent {
   }
 
   freeFeatures = [
-    'Uso semanal estándar de Mia',
-    'Memoria de corto plazo',
-    'Registro de gastos en texto (manual)',
-    'Reportes con resumen básico visual',
-    // 'Ofertas y descuentos estándar (disponible en Perú)',
+    'Registro de gastos por texto',
+    'Mia recuerda tus últimas conversaciones',
+    'Resumen básico en la web',
     'Soporte estándar'
   ];
 
   premiumFeatures = [
-    'Uso extendido de Mia',
-    'Memoria extendida e inteligente',
-    'Registro de gastos con foto de boletas (IA Vision)',
-    'Registro de gastos por voz (audio a texto)',
-    'Reportes avanzados y exportables',
+    'Más mensajes por semana',
+    'Registro con la foto de tu boleta',
+    'Registro por audio',
+    'Mia recuerda más de tus conversaciones',
+    'Reportes avanzados y descarga en Excel',
+    'Miembros familiares',
     'Soporte prioritario'
   ];
 

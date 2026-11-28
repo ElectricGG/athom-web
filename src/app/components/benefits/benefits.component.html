@@ -1,25 +1,21 @@
-<section class="py-16 md:py-24 px-4 bg-gradient-to-br from-emerald-50 to-green-50" id="beneficios">
-  <div class="max-w-6xl mx-auto">
-    <div class="text-center mb-12 md:mb-16" data-aos="fade-up" data-aos-duration="800">
-      <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-        ¿Por qué elegir Mia?
+<section id="beneficios" class="bg-white text-tinta">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-20 lg:py-28 grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-20">
+    <div>
+      <h2 class="font-display font-extrabold tracking-[-0.025em] leading-[1.05] text-4xl sm:text-5xl lg:sticky lg:top-28">
+        Pensado para el día a día.
       </h2>
-      <p class="text-lg text-gray-600 max-w-2xl mx-auto">
-        La forma más simple de controlar tu dinero
-      </p>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      @for (benefit of benefits; track benefit.title; let i = $index) {
-      <div class="bg-white rounded-2xl p-6 shadow-md hover:shadow-lg transition-shadow border border-gray-100"
-        data-aos="fade-up" data-aos-duration="800" [attr.data-aos-delay]="i * 100">
-        <div class="w-14 h-14 rounded-xl flex items-center justify-center mb-4" [class]="benefit.bgColor">
-          <i [class]="benefit.icon + ' text-2xl ' + benefit.iconColor"></i>
-        </div>
-        <h3 class="text-lg font-semibold text-gray-900 mb-2">{{ benefit.title }}</h3>
-        <p class="text-gray-600 text-sm leading-relaxed">{{ benefit.description }}</p>
-      </div>
+    <ul class="divide-y divide-tinta/10 border-y border-tinta/10">
+      @for (b of benefits; track b.title) {
+        <li class="py-7 grid grid-cols-[2.25rem_1fr] gap-x-4">
+          <i [class]="b.icon + ' text-xl text-hoja mt-1'" aria-hidden="true"></i>
+          <div>
+            <h3 class="text-xl font-semibold">{{ b.title }}</h3>
+            <p class="mt-1.5 text-gris leading-relaxed max-w-[52ch]">{{ b.description }}</p>
+          </div>
+        </li>
       }
-    </div>
+    </ul>
   </div>
 </section>

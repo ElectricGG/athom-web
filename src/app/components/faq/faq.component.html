@@ -1,39 +1,29 @@
-<section class="py-16 md:py-24 px-4 bg-white" id="faq">
-  <div class="max-w-3xl mx-auto">
-    <div class="text-center mb-12" data-aos="fade-up" data-aos-duration="800">
-      <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+<section id="faq" class="bg-white text-tinta scroll-mt-20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-20 lg:py-28 grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-20">
+    <div>
+      <h2 class="font-display font-extrabold tracking-[-0.025em] leading-[1.05] text-4xl sm:text-5xl">
         Preguntas frecuentes
       </h2>
-      <p class="text-lg text-gray-600">
-        Todo lo que necesitas saber sobre Mia
-      </p>
-    </div>
-
-    <div>
-      <p-accordion [multiple]="true" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
-        @for (item of faqItems; track item.question; let i = $index) {
-        <p-accordion-panel [value]="i.toString()">
-          <p-accordion-header>
-            <div class="flex items-center gap-3 py-2">
-              <i class="pi pi-question-circle text-green-500"></i>
-              <span class="font-semibold text-gray-900">{{ item.question }}</span>
-            </div>
-          </p-accordion-header>
-          <p-accordion-content>
-            <p class="text-gray-600 leading-relaxed pl-8">{{ item.answer }}</p>
-          </p-accordion-content>
-        </p-accordion-panel>
-        }
-      </p-accordion>
-    </div>
-
-    <div class="mt-10 text-center">
-      <p class="text-gray-500 text-sm">
-        ¿Tienes más preguntas?
-        <a href="mailto:contact@miabot.app" class="text-green-600 hover:text-green-700 font-medium ml-1">
-          Escríbenos
+      <p class="mt-5 text-gris">
+        ¿No está tu duda?
+        <a href="mailto:contact@miabot.app" class="font-semibold text-hoja underline underline-offset-4 decoration-hoja/40 hover:decoration-hoja">
+          Escríbenos a contact&#64;miabot.app
         </a>
       </p>
+    </div>
+
+    <div class="border-t border-tinta/10">
+      @for (item of faqItems; track item.question) {
+        <details class="group border-b border-tinta/10">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-lg font-semibold
+                          focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hoja rounded
+                          [&::-webkit-details-marker]:hidden">
+            {{ item.question }}
+            <i class="pi pi-plus text-sm text-hoja transition-transform duration-200 group-open:rotate-45" aria-hidden="true"></i>
+          </summary>
+          <p class="pb-6 -mt-1 text-gris leading-relaxed max-w-[60ch]">{{ item.answer }}</p>
+        </details>
+      }
     </div>
   </div>
 </section>

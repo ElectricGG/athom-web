@@ -1,46 +1,35 @@
-<footer class="bg-gray-900 text-gray-400 py-12 px-4">
-  <div class="max-w-6xl mx-auto">
-    <div class="flex flex-col md:flex-row justify-between items-center gap-8">
-      <!-- Logo and description -->
-      <div class="text-center md:text-left">
-        <div class="flex items-center justify-center md:justify-start mb-3">
-          <span class="text-2xl font-extrabold tracking-tight text-white">MiaBot</span>
+<footer class="bg-tinta text-white/70">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-10">
+    <div class="grid gap-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+      <!-- Sobre MiaBot (también sirve como descripción de la app para la verificación de Google y Microsoft) -->
+      <div>
+        <p class="font-display font-extrabold text-2xl tracking-[-0.03em] text-white">MiaBot</p>
+        <div class="mt-4 space-y-3 text-sm leading-relaxed max-w-[62ch]">
+          <p>
+            MiaBot es un asistente financiero personal que funciona por WhatsApp. Registras gastos, ingresos,
+            presupuestos y metas de ahorro con mensajes de texto, audios o fotos de boletas, y la inteligencia
+            artificial los clasifica por categoría y arma tus reportes.
+          </p>
+          <p>
+            Si lo autorizas, MiaBot se conecta a tu correo de Gmail u Outlook solo para detectar notificaciones de
+            consumos y transacciones bancarias y registrarlas por ti. Tus datos son privados y no se comparten con terceros.
+          </p>
+          <p>
+            Incluye un panel web con gráficos, exportación a Excel y recordatorios de pagos. Disponible para usuarios
+            de WhatsApp en Perú y Latinoamérica.
+          </p>
         </div>
-        <p class="text-sm max-w-xs">
-          Tu asistente financiero personal en WhatsApp.
-        </p>
       </div>
 
-      <!-- Links -->
-      <nav class="flex flex-wrap justify-center gap-6 text-sm">
-        <a routerLink="/terms" class="hover:text-white transition-colors">
-          Términos y condiciones
-        </a>
-        <a routerLink="/privacy" class="hover:text-white transition-colors">
-          Política de privacidad
-        </a>
-        <a href="mailto:contact@miabot.app" class="hover:text-white transition-colors">
-          Contacto
-        </a>
+      <nav class="flex flex-col gap-3 text-sm lg:items-end" aria-label="Enlaces legales y contacto">
+        <a routerLink="/terms" class="hover:text-white transition-colors">Términos y condiciones</a>
+        <a routerLink="/privacy" class="hover:text-white transition-colors">Política de privacidad</a>
+        <a href="mailto:contact@miabot.app" class="hover:text-white transition-colors">contact&#64;miabot.app</a>
       </nav>
-
-      <!-- Social -->
-      <div class="flex gap-4">
-        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gray-700 transition-colors" aria-label="WhatsApp">
-          <i class="pi pi-whatsapp text-lg"></i>
-        </a>
-        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gray-700 transition-colors" aria-label="Instagram">
-          <i class="pi pi-instagram text-lg"></i>
-        </a>
-        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gray-700 transition-colors" aria-label="Facebook">
-          <i class="pi pi-facebook text-lg"></i>
-        </a>
-      </div>
     </div>
 
-    <!-- Bottom -->
-    <div class="mt-10 pt-8 border-t border-gray-800 text-center text-sm">
-      <p>&copy; {{ currentYear }} MiaBot. Todos los derechos reservados.</p>
-    </div>
+    <p class="mt-14 pt-6 border-t border-white/10 text-xs text-white/50">
+      &copy; {{ currentYear }} MiaBot. Todos los derechos reservados.
+    </p>
   </div>
 </footer>

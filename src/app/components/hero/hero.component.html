@@ -1,159 +1,124 @@
-<section
-  class="relative min-h-screen bg-gradient-to-br from-green-50 via-white to-emerald-50 px-4 pt-0 pb-12 overflow-x-hidden flex items-center">
-  <div class="max-w-6xl mx-auto w-full">
-    <!-- Carousel Dots/Tabs -->
-    <div class="flex justify-center mb-6 lg:mb-8 gap-3 relative z-30" data-aos="fade-down" data-aos-duration="800">
-      <button *ngFor="let slide of slides; let i = index" (click)="setSlide(i)"
-        class="group relative h-2 overflow-hidden rounded-full transition-all duration-300 flex items-center shadow-sm"
-        [ngClass]="i === activeIndex ? 'w-20 bg-green-500' : 'w-10 bg-green-200 hover:bg-green-300'">
-      </button>
+<section class="bg-niebla text-tinta overflow-hidden">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-20 lg:pt-20 lg:pb-28
+              grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-14 lg:gap-8 items-center">
+
+    <!-- Mensaje -->
+    <div class="max-w-xl">
+      <h1 class="font-display font-extrabold tracking-[-0.03em] leading-[0.95]
+                 text-[2.75rem] sm:text-6xl lg:text-[4.5rem]">
+        Anota tus gastos mandando un WhatsApp.
+      </h1>
+
+      <p class="mt-6 text-lg sm:text-xl text-gris leading-relaxed max-w-[34rem]">
+        Escríbele a Mia como le escribirías a un amigo: «gasté 36 en mi cena».
+        Ella lo anota, lo pone en su categoría y te dice cuánto llevas en el mes.
+      </p>
+
+      <div class="mt-9 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+        <a routerLink="/register"
+           class="inline-flex items-center justify-center gap-2.5 rounded-xl bg-hoja hover:bg-hoja-oscuro
+                  text-white font-semibold text-lg px-7 py-4 transition-colors
+                  focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hoja">
+          <i class="pi pi-whatsapp text-xl" aria-hidden="true"></i>
+          Crear cuenta gratis
+        </a>
+        <a routerLink="/login"
+           class="inline-flex items-center justify-center font-semibold text-tinta underline decoration-2
+                  underline-offset-4 decoration-hoja/40 hover:decoration-hoja px-2 py-3
+                  focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hoja rounded">
+          Ya tengo cuenta
+        </a>
+      </div>
+
+      <p class="mt-6 text-sm text-gris">
+        Gratis hasta 50 mensajes por semana. No tienes que instalar nada.
+      </p>
     </div>
 
-    <!-- Active Slide Content Container -->
-    <div class="flex flex-col lg:flex-row items-center gap-8 lg:gap-10 min-h-[500px]">
+    <!-- Demo: chat que se convierte en boleta -->
+    <div class="relative mx-auto w-full max-w-[540px] lg:h-[600px]" aria-label="Ejemplo de conversación con Mia">
 
-      <!-- Content (Left) -->
-      <div class="flex-1 text-center lg:text-left relative z-20 grid">
-        <!-- We use Grid overlapping so the container height naturally stretches to fit the tallest slide -->
-        <div *ngFor="let slide of slides; let i = index"
-          class="col-start-1 row-start-1 transition-all duration-700 w-full"
-          [ngClass]="i === activeIndex ? 'opacity-100 translate-y-0 z-10' : 'opacity-0 translate-y-4 pointer-events-none'">
-
-          <div class="inline-flex items-center gap-2 bg-green-100 px-3 py-1.5 rounded-full text-sm font-medium mb-4"
-            [ngClass]="i === 0 ? 'text-green-800' : 'text-indigo-800 bg-indigo-100'">
-            <i [class]="slide.badgeIcon + ' text-base'"></i>
-            <span>{{ slide.badgeText }}</span>
+      <!-- Teléfono -->
+      <div class="relative z-10 mx-auto lg:mx-0 w-[290px] sm:w-[310px] rounded-[2.6rem] bg-tinta p-2.5
+                  shadow-[0_30px_60px_-20px_rgba(20,38,31,0.45)]">
+        <div class="rounded-[2.1rem] overflow-hidden bg-[#ECE5DD]">
+          <!-- Cabecera de WhatsApp -->
+          <div class="bg-[#075E54] px-4 pt-5 pb-3 flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-hoja-suave text-hoja font-display font-extrabold text-lg
+                        flex items-center justify-center" aria-hidden="true">M</div>
+            <div class="leading-tight">
+              <p class="text-white font-semibold text-[15px]">Mia</p>
+              <p class="text-[#B7E4CF] text-xs">
+                @if (fase() === 'escribiendo') { escribiendo… } @else { en línea }
+              </p>
+            </div>
           </div>
 
-          <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight mb-4">
-            {{ slide.title1 }}
-            <span class="text-transparent bg-clip-text block mt-1"
-              [ngClass]="i === 0 ? 'bg-gradient-to-r from-green-500 to-emerald-600' : 'bg-gradient-to-r from-indigo-500 to-blue-600'">
-              {{ slide.title2 }}
-            </span>
-          </h1>
+          <!-- Conversación -->
+          <div class="h-[400px] sm:h-[430px] overflow-hidden px-3 py-4 flex flex-col justify-end gap-2 text-[14.5px]" aria-live="polite">
+            @for (g of gastos.slice(0, paso()); track g.mensaje; let i = $index; let ultimo = $last) {
+              <div class="entra self-end max-w-[82%] rounded-xl rounded-tr-sm bg-[#D9FDD3] px-3 py-2 shadow-sm">
+                <p class="text-[#111B21]">{{ g.mensaje }}</p>
+                <p class="text-[11px] text-[#667781] text-right mt-0.5">{{ g.hora }}</p>
+              </div>
 
-          <p class="text-lg text-gray-600 mb-6 max-w-2xl mx-auto lg:mx-0">
-            {{ slide.description }}
-          </p>
+              @if (!ultimo || fase() === 'mia') {
+                <div class="entra self-start max-w-[86%] rounded-xl rounded-tl-sm bg-white px-3 py-2 shadow-sm">
+                  <p class="text-[#111B21]">
+                    Anotado: <strong class="font-semibold">S/ {{ formato(g.monto) }}</strong> en {{ g.categoria }}.
+                  </p>
+                  <p class="text-[11px] text-[#667781] text-right mt-0.5">{{ g.hora }}</p>
+                </div>
+              } @else if (fase() === 'escribiendo') {
+                <div class="entra self-start rounded-xl rounded-tl-sm bg-white px-3.5 py-3 shadow-sm flex gap-1" aria-hidden="true">
+                  <span class="punto w-1.5 h-1.5 rounded-full bg-[#8696A0]"></span>
+                  <span class="punto w-1.5 h-1.5 rounded-full bg-[#8696A0]"></span>
+                  <span class="punto w-1.5 h-1.5 rounded-full bg-[#8696A0]"></span>
+                </div>
+              }
+            }
+          </div>
 
-          <!-- Value bullets -->
-          <ul class="space-y-3 mb-8 text-left max-w-lg mx-auto lg:mx-0">
-            <li *ngFor="let bullet of slide.bullets" class="flex items-center gap-3">
-              <span class="flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-white text-xs"
-                [ngClass]="i === 0 ? 'bg-green-500' : 'bg-indigo-500'">
-                <i class="pi pi-check text-white text-xs"></i>
-              </span>
-              <span class="text-gray-700 font-medium text-sm md:text-base">{{ bullet }}</span>
-            </li>
-          </ul>
-
-          <!-- CTAs -->
-          <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-            <a routerLink="/register">
-              <p-button label="Crear cuenta gratis" icon="pi pi-user-plus" size="large"
-                [styleClass]="'w-full sm:w-auto px-6 py-3 md:px-8 md:py-4 text-base md:text-lg font-semibold shadow-lg transition-shadow border-0 text-white ' + (i === 0 ? 'bg-green-500 hover:bg-green-600 shadow-green-500/30' : 'bg-indigo-500 hover:bg-indigo-600 shadow-indigo-500/30')" />
-            </a>
-            <a routerLink="/login">
-              <p-button label="Iniciar sesión" icon="pi pi-sign-in" severity="secondary" [outlined]="true" size="large"
-                styleClass="w-full sm:w-auto px-6 py-3 md:px-8 md:py-4 text-base md:text-lg font-semibold" />
-            </a>
+          <!-- Barra de escritura -->
+          <div class="px-2.5 pb-4 pt-1 flex items-center gap-2" aria-hidden="true">
+            <div class="flex-1 rounded-full bg-white px-4 py-2.5 text-[14px] text-[#8696A0]">Mensaje</div>
+            <div class="w-10 h-10 rounded-full bg-[#00A884] flex items-center justify-center">
+              <i class="pi pi-microphone text-white"></i>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Mockups Container (Right) -->
-      <div class="flex-1 flex justify-center lg:justify-end relative mt-16 md:mt-20 lg:mt-0 w-full grid min-h-[500px]">
+      <!-- Boleta -->
+      <div class="boleta relative z-20 -mt-5 mx-auto w-[260px] rotate-[2deg]
+                  lg:absolute lg:mt-0 lg:right-0 lg:top-[190px] lg:mx-0 lg:w-[240px]
+                  bg-papel font-boleta text-[13px] text-tinta px-5 pt-5
+                  shadow-[0_18px_40px_-18px_rgba(20,38,31,0.35)]">
+        <p class="font-display font-extrabold text-base tracking-tight">MiaBot</p>
+        <p class="text-gris">Tus gastos de hoy</p>
 
-        <!-- Slide 0: WhatsApp Phone Mockup -->
-        <div
-          class="col-start-1 row-start-1 transition-all duration-700 transform w-full flex justify-center lg:justify-end"
-          [ngClass]="activeIndex === 0 ? 'opacity-100 scale-100 z-20' : 'opacity-0 scale-95 pointer-events-none'">
+        <div class="my-3 border-t border-dashed border-tinta/30"></div>
 
-          <div class="relative z-10 md:translate-x-10">
-            <div class="w-72 md:w-80 lg:w-[340px] bg-gray-900 rounded-[3rem] p-3 shadow-2xl">
-              <div class="bg-white rounded-[2.5rem] overflow-hidden">
-                <!-- WhatsApp header -->
-                <div class="bg-[#075E54] px-5 py-3.5 flex items-center gap-3">
-                  <div class="w-10 h-10 bg-green-200 rounded-full flex items-center justify-center">
-                    <i class="pi pi-wallet text-green-700 text-lg"></i>
-                  </div>
-                  <div>
-                    <p class="text-white font-semibold text-base">MiaBot</p>
-                    <p class="text-green-200 text-xs">En línea</p>
-                  </div>
-                </div>
-
-                <!-- Chat messages -->
-                <div
-                  class="bg-[#ECE5DD] px-5 pt-6 pb-6 h-[400px] lg:h-[440px] space-y-4 overflow-hidden flex flex-col justify-end">
-                  <div class="flex justify-end">
-                    <div class="bg-[#DCF8C6] rounded-xl rounded-tr-none px-4 py-2.5 max-w-[80%] shadow">
-                      <p class="text-sm md:text-base text-gray-800">Gasté 35 soles en almuerzo</p>
-                      <p class="text-[10px] md:text-xs text-gray-500 text-right mt-1">10:30</p>
-                    </div>
-                  </div>
-                  <div class="flex justify-start">
-                    <div class="bg-white rounded-xl rounded-tl-none px-4 py-2.5 max-w-[80%] shadow">
-                      <p class="text-sm md:text-base text-gray-800">Registrado: S/ 35.00 en Comida</p>
-                      <p class="text-[10px] md:text-xs text-gray-500 text-right mt-1">10:30</p>
-                    </div>
-                  </div>
-                  <div class="flex justify-end">
-                    <div class="bg-[#DCF8C6] rounded-xl rounded-tr-none px-4 py-2.5 max-w-[80%] shadow">
-                      <p class="text-sm md:text-base text-gray-800">Resumen del mes</p>
-                      <p class="text-[10px] md:text-xs text-gray-500 text-right mt-1">10:31</p>
-                    </div>
-                  </div>
-                  <div class="flex justify-start">
-                    <div class="bg-white rounded-xl rounded-tl-none px-4 py-3 max-w-[85%] shadow">
-                      <p class="text-sm md:text-base text-gray-800 font-semibold mb-1">Resumen Enero 2026</p>
-                      <p class="text-xs md:text-sm text-gray-600 mt-1">Ingresos: S/ 3,500</p>
-                      <p class="text-xs md:text-sm text-gray-600">Gastos: S/ 2,180</p>
-                      <p class="text-xs md:text-sm text-green-600 font-semibold mt-1">Balance: +S/ 1,320</p>
-                    </div>
-                  </div>
-                </div>
+        <div class="min-h-[132px]">
+          @for (g of registrados(); track g.concepto) {
+            <div class="imprime mb-2.5">
+              <div class="flex justify-between gap-3">
+                <span>{{ g.concepto }}</span>
+                <span class="tabular-nums">{{ formato(g.monto) }}</span>
               </div>
+              <p class="text-[11.5px] text-gris">{{ g.categoria }}</p>
             </div>
-
-            <!-- WhatsApp Decorative elements -->
-            <div class="absolute -top-4 -right-4 w-20 h-20 bg-green-400 rounded-full opacity-20 blur-xl"></div>
-            <div class="absolute -bottom-8 -left-8 w-32 h-32 bg-emerald-400 rounded-full opacity-20 blur-xl"></div>
-          </div>
+          } @empty {
+            <p class="text-gris leading-snug pt-1">Lo que le escribas a Mia aparece aquí.</p>
+          }
         </div>
 
-        <!-- Slide 1: Web Dashboard Mockup -->
-        <div
-          class="col-start-1 row-start-1 transition-all duration-700 transform w-full flex justify-center lg:justify-end lg:pr-10"
-          [ngClass]="activeIndex === 1 ? 'opacity-100 scale-100 z-20' : 'opacity-0 scale-95 pointer-events-none'">
-
-          <!-- We scale the entire web mockup to be much larger on desktop sizes -->
-          <div class="relative w-full max-w-lg lg:max-w-xl xl:max-w-2xl xl:translate-x-12">
-            <div class="rounded-2xl shadow-2xl overflow-hidden border border-gray-200 z-10 relative bg-white">
-              <!-- Faux Browser Header -->
-              <div class="bg-gray-100 px-4 py-3 flex items-center gap-2 border-b border-gray-200">
-                <div class="w-3 h-3 rounded-full bg-red-400 border border-red-500"></div>
-                <div class="w-3 h-3 rounded-full bg-yellow-400 border border-yellow-500"></div>
-                <div class="w-3 h-3 rounded-full bg-green-400 border border-green-500"></div>
-                <div
-                  class="ml-4 bg-white flex-1 max-w-sm rounded text-[11px] md:text-sm px-3 py-1 text-center text-gray-400 shadow-sm border border-gray-100">
-                  miabot.app/dashboard
-                </div>
-              </div>
-              <!-- Mostrar imagen completa pero con el parent más pequeño -->
-              <div class="block w-full leading-none">
-                <img src="assets/images/ImagenDashboard.PNG" alt="Dashboard Web Preview"
-                  class="w-full h-auto block m-0 p-0 border-0 align-bottom">
-              </div>
-            </div>
-
-            <!-- Web Decorative elements -->
-            <div class="absolute -top-10 -right-10 w-32 h-32 bg-indigo-400 rounded-full opacity-20 blur-2xl"></div>
-            <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-blue-400 rounded-full opacity-20 blur-2xl"></div>
-          </div>
+        <div class="mt-1 border-t border-dashed border-tinta/30 pt-3 flex justify-between items-baseline font-semibold">
+          <span>Total</span>
+          <span class="tabular-nums px-1 -mx-1 bg-[linear-gradient(transparent_55%,theme(colors.resaltador)_55%)]">
+            S/ {{ formato(total()) }}
+          </span>
         </div>
-
       </div>
     </div>
   </div>

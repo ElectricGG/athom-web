@@ -23,10 +23,23 @@ module.exports = {
           700: '#15803d',
           800: '#166534',
           900: '#14532d',
-        }
+        },
+        // Identidad de la landing (ver docs de diseño en el commit)
+        tinta: '#14261F',      // texto principal: verde muy oscuro, no negro
+        hoja: {
+          DEFAULT: '#0E7A4B',  // verde de marca (botones, enlaces)
+          oscuro: '#0A5E3A',   // hover
+          suave: '#E3F2EA',    // fondos de apoyo
+        },
+        papel: '#FFFFFF',      // boleta
+        niebla: '#F3F6F4',     // fondo de la página
+        gris: '#5A6B63',       // texto secundario
+        resaltador: '#FFE066', // marca del total en la boleta
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
+        display: ['"Bricolage Grotesque"', 'Inter', 'system-ui', 'sans-serif'],
+        boleta: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
       },
     },
   },
