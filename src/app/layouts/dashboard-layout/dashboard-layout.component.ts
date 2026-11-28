@@ -1,4 +1,4 @@
-import { Component, signal, inject } from '@angular/core';
+import { Component, signal, inject, computed } from '@angular/core';
 import { CommonModule, AsyncPipe } from '@angular/common'; // Import AsyncPipe
 import { RouterLink, RouterLinkActive, RouterOutlet, Router } from '@angular/router';
 import { DrawerModule } from 'primeng/drawer';
@@ -31,18 +31,16 @@ export class DashboardLayoutComponent {
   userMenuVisible = signal(false);
   reportesMenuOpen = signal(this.router.url.includes('/reportes'));
 
-  userPlan: 'free' | 'premium' | 'max' = 'free';
+  // Plan derivado del estado compartido del perfil; se actualiza solo cuando el
+  // perfil cambia (ej: tras confirmar la suscripción al volver del checkout).
+  userPlan = computed<'free' | 'premium' | 'max'>(() => {
+    const plan = this.perfilService.perfil()?.planNombre?.toLowerCase();
+    return plan === 'max' ? 'max' : plan === 'premium' ? 'premium' : 'free';
+  });
 
   constructor() {
-    this.perfilService.getPerfil().subscribe({
-      next: (perfil) => {
-        const plan = perfil.planNombre?.toLowerCase();
-        this.userPlan = plan === 'max' ? 'max' : plan === 'premium' ? 'premium' : 'free';
-      },
-      error: () => {
-        this.userPlan = 'free';
-      }
-    });
+    // Carga inicial del perfil al estado compartido.
+    this.perfilService.refreshPerfil();
   }
 
   userName$: Observable<string> = this.authService.currentUserData.pipe(
