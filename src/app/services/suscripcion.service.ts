@@ -15,7 +15,7 @@ export class SuscripcionService {
   private readonly http = inject(HttpClient);
   private readonly apiUrl = `${environment.apiUrl}/Suscripciones`;
 
-  crearCheckout(planId: number, periodoCobro: number = 0): Observable<CheckoutResponse> {
+  crearCheckout(planId: number, periodoCobro: 1 | 2 = 1): Observable<CheckoutResponse> {
     return this.http.post<CheckoutResponse>(`${this.apiUrl}/checkout`, { planId, periodoCobro });
   }
 

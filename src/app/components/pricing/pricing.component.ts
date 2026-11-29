@@ -22,7 +22,7 @@ export class PricingComponent {
 
   obtenerPremium(): void {
     this.isCheckingOut = true;
-    this.suscripcionService.crearCheckout(2).subscribe({
+    this.suscripcionService.crearCheckout(2, this.isAnnual ? 2 : 1).subscribe({
       next: (res) => window.location.href = res.url,
       error: () => this.isCheckingOut = false,
     });
