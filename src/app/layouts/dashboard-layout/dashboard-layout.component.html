@@ -5,7 +5,7 @@
            focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
     <i class="pi pi-bars text-lg" aria-hidden="true"></i>
   </button>
-  <a routerLink="/dashboard" class="font-display font-extrabold text-xl tracking-tight">MiaBot</a>
+  <a routerLink="/dashboard" class="inline-flex items-center gap-2 font-display font-extrabold text-xl tracking-tight"><img src="/logo-icono.svg" alt="" width="40" height="40" class="w-8 h-8">MiaBot</a>
 </header>
 
 <!-- Menú lateral de escritorio -->
@@ -23,7 +23,8 @@
   <div class="flex flex-col h-full bg-tinta text-white">
 
     <a routerLink="/dashboard" (click)="closeSidebar()"
-      class="px-6 pt-7 pb-6 font-display font-extrabold text-2xl tracking-tight">
+      class="flex items-center gap-2.5 px-6 pt-7 pb-6 font-display font-extrabold text-2xl tracking-tight">
+      <img src="/logo-icono.svg" alt="" width="40" height="40" class="w-9 h-9">
       MiaBot
     </a>
 

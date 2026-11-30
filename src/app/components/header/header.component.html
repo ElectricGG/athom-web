@@ -1,8 +1,9 @@
 <header class="fixed top-0 left-0 right-0 z-50 bg-niebla/90 backdrop-blur-md border-b border-tinta/[0.07] text-tinta">
   <div class="max-w-6xl mx-auto px-4 sm:px-6">
     <div class="flex items-center justify-between h-16 md:h-[72px]">
-      <a routerLink="/" class="font-display font-extrabold text-[1.6rem] tracking-[-0.03em] rounded
+      <a routerLink="/" class="inline-flex items-center gap-2.5 font-display font-extrabold text-[1.6rem] tracking-[-0.03em] rounded
                                focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-hoja">
+        <img src="/logo-icono.svg" alt="" width="40" height="40" class="w-9 h-9">
         MiaBot
       </a>
 
@@ -30,7 +31,7 @@
 
   <p-drawer [(visible)]="mobileMenuOpen" position="right" styleClass="w-72">
     <ng-template #header>
-      <span class="font-display font-extrabold text-2xl tracking-[-0.03em] text-tinta">MiaBot</span>
+      <span class="inline-flex items-center gap-2.5 font-display font-extrabold text-2xl tracking-[-0.03em] text-tinta"><img src="/logo-icono.svg" alt="" width="40" height="40" class="w-8 h-8">MiaBot</span>
     </ng-template>
 
     <nav class="flex flex-col text-tinta" aria-label="Secciones">
