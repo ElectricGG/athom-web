@@ -1,298 +1,136 @@
-<!-- Mobile Header -->
-<header
-  class="lg:hidden fixed top-0 left-0 right-0 z-40 bg-white border-b border-gray-200 px-4 h-16 flex items-center justify-between">
-  <div class="flex items-center gap-3">
-    <button (click)="sidebarVisible.set(true)"
-      class="w-10 h-10 flex items-center justify-center text-gray-600 hover:bg-gray-100 rounded-lg transition-colors">
-      <i class="pi pi-bars text-xl"></i>
-    </button>
-    <span class="text-2xl font-extrabold tracking-tight text-gray-900">MiaBot</span>
-  </div>
-  <div class="flex items-center gap-2">
-    <button
-      class="w-10 h-10 flex items-center justify-center text-gray-600 hover:bg-gray-100 rounded-lg transition-colors">
-      <i class="pi pi-bell text-lg"></i>
-    </button>
-  </div>
+<!-- Cabecera móvil -->
+<header class="lg:hidden fixed top-0 inset-x-0 z-40 h-14 px-2 flex items-center gap-1 bg-tinta text-white">
+  <button type="button" (click)="sidebarVisible.set(true)" aria-label="Abrir menú"
+    class="w-11 h-11 flex items-center justify-center rounded-lg hover:bg-white/10
+           focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
+    <i class="pi pi-bars text-lg" aria-hidden="true"></i>
+  </button>
+  <a routerLink="/dashboard" class="font-display font-extrabold text-xl tracking-tight">MiaBot</a>
 </header>
 
-<!-- Desktop Sidebar -->
-<aside class="hidden lg:flex fixed top-0 left-0 bottom-0 w-64 bg-white border-r border-gray-200 flex-col z-50">
-  <ng-container *ngTemplateOutlet="sidebarContent"></ng-container>
+<!-- Menú lateral de escritorio -->
+<aside class="hidden lg:flex fixed inset-y-0 left-0 w-64 z-50 flex-col bg-tinta text-white">
+  <ng-container *ngTemplateOutlet="menu"></ng-container>
 </aside>
 
-<!-- Mobile Sidebar (Drawer) -->
-<p-drawer [(visible)]="sidebarVisible" [modal]="true" position="left" styleClass="w-72" [showCloseIcon]="false">
-  <ng-container *ngTemplateOutlet="sidebarContent"></ng-container>
+<!-- Menú lateral móvil -->
+<p-drawer [(visible)]="sidebarVisible" [modal]="true" position="left" [showCloseIcon]="false"
+  styleClass="!w-72 !bg-tinta !border-0" [style]="{ '--p-drawer-content-padding': '0' }">
+  <ng-container *ngTemplateOutlet="menu"></ng-container>
 </p-drawer>
 
-<!-- Sidebar Content Template -->
-<ng-template #sidebarContent>
-  <div class="flex flex-col h-full bg-white relative">
+<ng-template #menu>
+  <div class="flex flex-col h-full bg-tinta text-white">
 
-    <!-- Top decorative gradient -->
-    <div
-      class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-green-400 via-emerald-500 to-green-600 opacity-90">
-    </div>
+    <a routerLink="/dashboard" (click)="closeSidebar()"
+      class="px-6 pt-7 pb-6 font-display font-extrabold text-2xl tracking-tight">
+      MiaBot
+    </a>
 
-    <!-- Logo -->
-    <div class="px-6 py-7 border-b border-gray-50/80">
-      <div class="group cursor-pointer">
-        <span class="text-2xl font-extrabold tracking-tight text-gray-900 transition-all duration-300 group-hover:text-green-600">MiaBot</span>
-        <p class="text-[9px] text-green-600 font-bold uppercase tracking-[0.2em] mt-0.5 opacity-80">Panel de control</p>
-      </div>
-    </div>
-
-    <!-- Navigation -->
-    <nav
-      class="flex-1 overflow-y-auto px-4 py-4 space-y-5 scrollbar-thin scrollbar-thumb-gray-200 scrollbar-track-transparent">
-
-      <!-- Principal -->
-      <div>
-        <p class="text-[9px] font-bold text-gray-400 uppercase tracking-widest mb-1.5 px-3">Principal</p>
-        <ul class="space-y-1">
-          <li>
-            <a routerLink="/dashboard"
-              routerLinkActive="!bg-gradient-to-r from-green-50 to-emerald-50 !text-green-700 shadow-sm border-green-500/20"
-              [routerLinkActiveOptions]="{exact: true}"
-              class="group relative flex items-center gap-2.5 px-3 py-1.5 rounded-xl text-gray-500 text-sm font-medium hover:text-green-700 hover:bg-green-100 transition-all duration-300 border border-transparent overflow-hidden"
-              (click)="closeSidebar()">
-              <i
-                class="pi pi-home text-base transition-transform duration-300 group-hover:scale-110 group-hover:text-green-600"></i>
-              <span>Dashboard</span>
-            </a>
-          </li>
-          <li>
-            <a routerLink="/dashboard/ingresos"
-              routerLinkActive="!bg-gradient-to-r from-green-50 to-emerald-50 !text-green-700 shadow-sm border-green-500/20"
-              class="group relative flex items-center gap-2.5 px-3 py-1.5 rounded-xl text-gray-500 text-sm font-medium hover:text-green-700 hover:bg-green-100 transition-all duration-300 border border-transparent overflow-hidden"
-              (click)="closeSidebar()">
-              <i
-                class="pi pi-arrow-up text-base transition-transform duration-300 group-hover:-translate-y-1 group-hover:text-green-600"></i>
-              <span>Ingresos</span>
-            </a>
-          </li>
-          <li>
-            <a routerLink="/dashboard/gastos"
-              routerLinkActive="!bg-gradient-to-r from-green-50 to-emerald-50 !text-green-700 shadow-sm border-green-500/20"
-              class="group relative flex items-center gap-2.5 px-3 py-1.5 rounded-xl text-gray-500 text-sm font-medium hover:text-green-700 hover:bg-green-100 transition-all duration-300 border border-transparent overflow-hidden"
-              (click)="closeSidebar()">
-              <i
-                class="pi pi-arrow-down text-base transition-transform duration-300 group-hover:translate-y-1 group-hover:text-red-500"></i>
-              <span>Gastos</span>
-            </a>
-          </li>
-          <li>
-            <a routerLink="/dashboard/presupuestos"
-              routerLinkActive="!bg-gradient-to-r from-green-50 to-emerald-50 !text-green-700 shadow-sm border-green-500/20"
-              class="group relative flex items-center gap-2.5 px-3 py-1.5 rounded-xl text-gray-500 text-sm font-medium hover:text-green-700 hover:bg-green-100 transition-all duration-300 border border-transparent overflow-hidden"
-              (click)="closeSidebar()">
-              <i
-                class="pi pi-calculator text-base transition-transform duration-300 group-hover:scale-110 group-hover:text-green-600"></i>
-              <span>Presupuestos</span>
-            </a>
-          </li>
-          <li>
-            <a routerLink="/dashboard/categorias"
-              routerLinkActive="!bg-gradient-to-r from-green-50 to-emerald-50 !text-green-700 shadow-sm border-green-500/20"
-              class="group relative flex items-center gap-2.5 px-3 py-1.5 rounded-xl text-gray-500 text-sm font-medium hover:text-green-700 hover:bg-green-100 transition-all duration-300 border border-transparent overflow-hidden"
-              (click)="closeSidebar()">
-              <i
-                class="pi pi-tags text-base transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110 group-hover:text-green-600"></i>
-              <span>Categorías</span>
-            </a>
-          </li>
-        </ul>
-      </div>
-
-      <!-- Planificación -->
-      <div>
-        <p class="text-[9px] font-bold text-gray-400 uppercase tracking-widest mb-1.5 px-3">Planificación</p>
-        <ul class="space-y-1">
-          <li>
-            <a routerLink="/dashboard/metas"
-              routerLinkActive="!bg-gradient-to-r from-green-50 to-emerald-50 !text-green-700 shadow-sm border-green-500/20"
-              class="group relative flex items-center gap-2.5 px-3 py-1.5 rounded-xl text-gray-500 text-sm font-medium hover:text-green-700 hover:bg-green-100 transition-all duration-300 border border-transparent overflow-hidden"
-              (click)="closeSidebar()">
-              <i
-                class="pi pi-flag text-base transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6 group-hover:text-green-600"></i>
-              <span>Metas</span>
-            </a>
-          </li>
-          <li>
-            <a routerLink="/dashboard/recordatorios"
-              routerLinkActive="!bg-gradient-to-r from-green-50 to-emerald-50 !text-green-700 shadow-sm border-green-500/20"
-              class="group relative flex items-center gap-2.5 px-3 py-1.5 rounded-xl text-gray-500 text-sm font-medium hover:text-green-700 hover:bg-green-100 transition-all duration-300 border border-transparent overflow-hidden"
-              (click)="closeSidebar()">
-              <i
-                class="pi pi-clock text-base transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12 group-hover:text-green-600"></i>
-              <span>Recordatorios</span>
-            </a>
-          </li>
-        </ul>
-      </div>
-
-      <!-- IA -->
-      <div>
-        <p class="text-[9px] font-bold text-gray-400 uppercase tracking-widest mb-1.5 px-3">Inteligencia</p>
-        <ul class="space-y-1">
-          <li>
-            <a routerLink="/dashboard/asesoria-ia"
-              routerLinkActive="!bg-gradient-to-r from-green-50 to-emerald-50 !text-green-700 shadow-sm border-green-500/20"
-              class="group relative flex items-center gap-2.5 px-3 py-1.5 rounded-xl text-gray-500 text-sm font-medium hover:text-green-700 hover:bg-green-100 transition-all duration-300 border border-transparent overflow-hidden"
-              (click)="closeSidebar()">
-              <i
-                class="pi pi-sparkles text-base text-amber-500 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12"></i>
-              <span>Asesoría IA</span>
-            </a>
-          </li>
-        </ul>
-      </div>
+    <nav class="flex-1 overflow-y-auto px-3 pb-6 space-y-6" aria-label="Secciones del panel">
+      @for (grupo of grupos; track grupo.titulo) {
+        <div>
+          <p class="px-3 mb-1.5 text-[13px] text-white/50">{{ grupo.titulo }}</p>
+          <ul class="space-y-0.5">
+            @for (item of grupo.items; track item.ruta) {
+              <li>
+                <a [routerLink]="item.ruta" (click)="closeSidebar()"
+                  routerLinkActive="!bg-white/10 !text-white before:!bg-green-400"
+                  [routerLinkActiveOptions]="{ exact: !!item.exacto }"
+                  class="relative flex items-center gap-3 px-3 py-2.5 rounded-lg text-[15px] text-white/75
+                         hover:bg-white/5 hover:text-white transition-colors
+                         before:absolute before:left-0 before:top-2 before:bottom-2 before:w-[3px] before:rounded-full before:bg-transparent
+                         focus-visible:outline focus-visible:outline-2 focus-visible:outline-green-400">
+                  <i class="pi {{ item.icono }} text-[15px] w-4 text-center" aria-hidden="true"></i>
+                  {{ item.etiqueta }}
+                </a>
+              </li>
+            }
+          </ul>
+        </div>
+      }
 
       <!-- Reportes -->
       <div>
-        <p class="text-[9px] font-bold text-gray-400 uppercase tracking-widest mb-1.5 px-3">Reportes</p>
-        <ul class="space-y-1">
-          <li>
-            <button (click)="toggleReportesMenu()"
-              class="w-full group relative flex items-center gap-2.5 px-3 py-1.5 rounded-xl text-gray-500 text-sm font-medium hover:text-green-700 hover:bg-green-100 transition-all duration-300 border border-transparent overflow-hidden">
-              <i class="pi pi-chart-bar text-base transition-transform duration-300 group-hover:scale-110 group-hover:text-green-600"></i>
-              <span>Reportes</span>
-              <i class="pi pi-chevron-down ml-auto text-xs transition-transform duration-300"
-                [class.rotate-180]="reportesMenuOpen()"></i>
-            </button>
-            @if (reportesMenuOpen()) {
-            <ul class="ml-6 mt-1 space-y-1">
-              @if (userPlan() === 'premium' || userPlan() === 'max') {
-              <li>
-                <a routerLink="/dashboard/reportes/resumen"
-                  routerLinkActive="!bg-gradient-to-r from-green-50 to-emerald-50 !text-green-700 shadow-sm"
-                  class="group flex items-center gap-2 px-3 py-1.5 rounded-xl text-gray-500 text-xs font-medium hover:text-green-700 hover:bg-green-100 transition-all duration-300"
-                  (click)="closeSidebar()">
-                  <i class="pi pi-chart-line text-xs"></i>
-                  <span>Resumen Financiero</span>
-                </a>
-              </li>
-              <li>
-                <a routerLink="/dashboard/reportes/gastos"
-                  routerLinkActive="!bg-gradient-to-r from-green-50 to-emerald-50 !text-green-700 shadow-sm"
-                  class="group flex items-center gap-2 px-3 py-1.5 rounded-xl text-gray-500 text-xs font-medium hover:text-green-700 hover:bg-green-100 transition-all duration-300"
-                  (click)="closeSidebar()">
-                  <i class="pi pi-chart-pie text-xs"></i>
-                  <span>Análisis de Gastos</span>
-                </a>
-              </li>
-              <li>
-                <a routerLink="/dashboard/reportes/presupuesto"
-                  routerLinkActive="!bg-gradient-to-r from-green-50 to-emerald-50 !text-green-700 shadow-sm"
-                  class="group flex items-center gap-2 px-3 py-1.5 rounded-xl text-gray-500 text-xs font-medium hover:text-green-700 hover:bg-green-100 transition-all duration-300"
-                  (click)="closeSidebar()">
-                  <i class="pi pi-sliders-h text-xs"></i>
-                  <span>Presupuesto vs Real</span>
-                </a>
-              </li>
-              <li>
-                <a routerLink="/dashboard/reportes/tendencia"
-                  routerLinkActive="!bg-gradient-to-r from-green-50 to-emerald-50 !text-green-700 shadow-sm"
-                  class="group flex items-center gap-2 px-3 py-1.5 rounded-xl text-gray-500 text-xs font-medium hover:text-green-700 hover:bg-green-100 transition-all duration-300"
-                  (click)="closeSidebar()">
-                  <i class="pi pi-chart-scatter text-xs"></i>
-                  <span>Tendencia por Categoría</span>
-                </a>
-              </li>
-              } @else {
-              <li class="px-3 py-3 text-center">
-                <i class="pi pi-lock text-gray-300 text-lg mb-1"></i>
-                <p class="text-[10px] text-gray-400 leading-tight">Actualiza a <span class="font-bold text-purple-600">Premium</span> para acceder a los reportes</p>
-              </li>
+        <button type="button" (click)="toggleReportesMenu()" [attr.aria-expanded]="reportesMenuOpen()"
+          class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[15px] text-white/75
+                 hover:bg-white/5 hover:text-white transition-colors
+                 focus-visible:outline focus-visible:outline-2 focus-visible:outline-green-400">
+          <i class="pi pi-chart-bar text-[15px] w-4 text-center" aria-hidden="true"></i>
+          Reportes
+          @if (perfilCargado() && !esPremium()) {
+            <span class="ml-1 rounded px-1.5 py-0.5 text-[11px] bg-white/10 text-white/70">Premium</span>
+          }
+          <i class="pi pi-chevron-down ml-auto text-[11px] transition-transform" aria-hidden="true"
+            [class.rotate-180]="reportesMenuOpen()"></i>
+        </button>
+
+        @if (reportesMenuOpen() && perfilCargado()) {
+          @if (esPremium()) {
+            <ul class="mt-0.5 ml-[22px] border-l border-white/10 pl-2 space-y-0.5">
+              @for (item of reportes; track item.ruta) {
+                <li>
+                  <a [routerLink]="item.ruta" (click)="closeSidebar()"
+                    routerLinkActive="!bg-white/10 !text-white"
+                    class="block px-3 py-2 rounded-lg text-sm text-white/65 hover:bg-white/5 hover:text-white transition-colors
+                           focus-visible:outline focus-visible:outline-2 focus-visible:outline-green-400">
+                    {{ item.etiqueta }}
+                  </a>
+                </li>
               }
             </ul>
-            }
-          </li>
-        </ul>
+          } @else {
+            <p class="mt-1 ml-[22px] border-l border-white/10 pl-5 pr-3 py-2 text-sm text-white/60 leading-snug">
+              Los reportes vienen con Premium.
+              <a routerLink="/dashboard/settings" (click)="closeSidebar()"
+                class="text-green-300 underline underline-offset-2 hover:text-white">Ver planes</a>
+            </p>
+          }
+        }
       </div>
     </nav>
 
-    <!-- User Section -->
-    <div class="border-t border-gray-50/80 p-4 relative bg-gray-50/30">
-      <!-- Clickable User Info -->
-      <button (click)="toggleUserMenu()"
-        class="w-full flex items-center gap-3 p-2.5 rounded-xl hover:bg-white hover:shadow-sm transition-all duration-300 group border border-transparent hover:border-gray-100">
-        <div class="relative">
-          <div
-            class="w-10 h-10 bg-gradient-to-br from-gray-800 to-gray-900 rounded-[12px] flex items-center justify-center text-white font-bold shadow-md transform transition-transform duration-300 group-hover:scale-105">
-            {{ userInitial$ | async }}
-          </div>
-          @if (userPlan() === 'max') {
-          <div
-            class="absolute -top-1.5 -right-1.5 w-4.5 h-4.5 bg-gradient-to-tr from-amber-500 to-orange-500 rounded-full flex items-center justify-center shadow-sm border-2 border-white">
-            <i class="pi pi-bolt text-white text-[8px]"></i>
-          </div>
-          } @else if (userPlan() === 'premium') {
-          <div
-            class="absolute -top-1.5 -right-1.5 w-4.5 h-4.5 bg-gradient-to-tr from-amber-400 to-yellow-500 rounded-full flex items-center justify-center shadow-sm border-2 border-white">
-            <i class="pi pi-star-fill text-white text-[8px]"></i>
-          </div>
-          }
-        </div>
-        <div class="flex-1 min-w-0 text-left">
-          <p class="font-bold text-gray-900 truncate text-sm transition-colors group-hover:text-green-700">{{ userName$
-            | async }}</p>
-          <div class="flex items-center gap-1 mt-0.5">
-            @if (userPlan() === 'max') {
-            <span class="text-[10px] text-amber-600 font-bold uppercase tracking-wider flex items-center gap-1">
-              Max
-            </span>
-            } @else if (userPlan() === 'premium') {
-            <span class="text-[10px] text-amber-600 font-bold uppercase tracking-wider flex items-center gap-1">
-              Premium
-            </span>
-            } @else {
-            <span class="text-[10px] text-gray-400 font-semibold uppercase tracking-wider">Plan Gratis</span>
-            }
-          </div>
-        </div>
-        <div
-          class="w-6 h-6 rounded-full bg-gray-100 flex items-center justify-center text-gray-400 group-hover:bg-green-50 group-hover:text-green-600 transition-colors">
-          <i class="pi pi-chevron-up text-[10px] transition-transform duration-300"
-            [class.rotate-180]="!userMenuVisible()"></i>
-        </div>
+    <!-- Usuario -->
+    <div class="relative border-t border-white/10 p-3">
+      <button type="button" (click)="toggleUserMenu()" [attr.aria-expanded]="userMenuVisible()"
+        class="w-full flex items-center gap-3 p-2 rounded-lg hover:bg-white/5 transition-colors text-left
+               focus-visible:outline focus-visible:outline-2 focus-visible:outline-green-400">
+        <span class="w-9 h-9 shrink-0 rounded-full bg-green-100 text-green-800 font-display font-extrabold
+                     flex items-center justify-center" aria-hidden="true">
+          {{ userInitial$ | async }}
+        </span>
+        <span class="flex-1 min-w-0">
+          <span class="block font-semibold text-sm truncate">{{ userName$ | async }}</span>
+          <span class="block text-xs text-white/55 min-h-4">@if (perfilCargado()) { {{ esPremium() ? 'Premium' : 'Plan gratis' }} }</span>
+        </span>
+        <i class="pi pi-ellipsis-v text-white/50 text-sm" aria-hidden="true"></i>
       </button>
 
-      <!-- Dropdown Menu (appears above) -->
       @if (userMenuVisible()) {
-      <div
-        class="absolute bottom-full left-4 right-4 mb-3 bg-white rounded-2xl shadow-xl shadow-gray-200/50 border border-gray-100 py-2 z-50 transform origin-bottom transition-all"
-        style="animation: slideUp 0.2s ease-out forwards;">
-        <!-- Menu Items -->
-        <a routerLink="/dashboard/settings" (click)="closeUserMenu(); closeSidebar()"
-          class="group flex items-center gap-3 px-4 py-2.5 text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors mx-2 rounded-xl">
-          <i class="pi pi-cog text-gray-400 transition-transform duration-300 group-hover:rotate-90"></i>
-          <span class="font-medium text-sm">Configuración</span>
-        </a>
-
-        <!-- Logout -->
-        <div class="border-t border-gray-50 mt-2 pt-2 px-2">
-          <button (click)="logout(); closeSidebar()"
-            class="group w-full flex items-center gap-3 px-3 py-2.5 text-red-600 hover:bg-red-50 rounded-xl transition-colors">
-            <i class="pi pi-sign-out transition-transform duration-300 group-hover:-translate-x-1"></i>
-            <span class="font-medium text-sm">Cerrar sesión</span>
+        <div class="absolute bottom-full left-3 right-3 mb-2 z-50 rounded-xl bg-white text-tinta py-1.5
+                    shadow-[0_18px_40px_-12px_rgba(0,0,0,0.45)]">
+          <a routerLink="/dashboard/settings" (click)="closeUserMenu(); closeSidebar()"
+            class="flex items-center gap-3 px-4 py-2.5 text-sm hover:bg-gray-50">
+            <i class="pi pi-cog text-gray-500" aria-hidden="true"></i>
+            Configuración
+          </a>
+          <button type="button" (click)="logout(); closeSidebar()"
+            class="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-alerta hover:bg-alerta-suave">
+            <i class="pi pi-sign-out" aria-hidden="true"></i>
+            Cerrar sesión
           </button>
         </div>
-      </div>
       }
     </div>
   </div>
 </ng-template>
 
-<!-- Overlay to close menu when clicking outside -->
 @if (userMenuVisible()) {
-<div class="fixed inset-0 z-40" (click)="closeUserMenu()"></div>
+  <div class="fixed inset-0 z-40" (click)="closeUserMenu()"></div>
 }
 
-<!-- Main Content -->
-<main class="lg:ml-64 min-h-screen bg-[#e8f0eb]">
-  <div class="pt-16 lg:pt-0">
+<main class="lg:ml-64 min-h-screen bg-niebla text-tinta">
+  <div class="pt-14 lg:pt-0">
     <router-outlet></router-outlet>
   </div>
 </main>

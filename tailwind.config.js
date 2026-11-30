@@ -1,3 +1,14 @@
+// Neutros con un toque verde (gris de la marca en 500, tinta en 900)
+const hojaNeutros = {
+  50: '#F3F6F4', 100: '#E8EDEA', 200: '#D6DEDA', 300: '#B7C3BD', 400: '#8A9A92',
+  500: '#5A6B63', 600: '#47564F', 700: '#34423C', 800: '#22302A', 900: '#14261F', 950: '#0B1712',
+};
+// Verdes de la marca (hoja en 600)
+const hojaVerdes = {
+  50: '#EEF7F1', 100: '#E3F2EA', 200: '#C2E3D0', 300: '#8FCBA9', 400: '#4FA97B',
+  500: '#1F8A58', 600: '#0E7A4B', 700: '#0A5E3A', 800: '#084A2E', 900: '#063A24', 950: '#032416',
+};
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
@@ -6,6 +17,12 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        // Paletas de Tailwind redefinidas con la identidad de MiaBot: así todas las
+        // pantallas que usan gray-*, green-* o emerald-* heredan los tonos de la marca.
+        gray: hojaNeutros,
+        green: hojaVerdes,
+        emerald: hojaVerdes,
+        alerta: { DEFAULT: '#B3261E', suave: '#FBEAE8' }, // gastos / errores
         whatsapp: {
           green: '#25D366',
           dark: '#128C7E',

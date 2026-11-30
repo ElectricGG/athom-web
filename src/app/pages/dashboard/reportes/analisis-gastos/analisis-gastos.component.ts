@@ -55,7 +55,7 @@ export class AnalisisGastosComponent implements OnInit {
 
   distribucion: ExpenseDistribution[] = [];
 
-  private defaultColors = ['#22c55e', '#ef4444', '#3b82f6', '#f59e0b', '#8b5cf6', '#ec4899', '#06b6d4', '#f97316', '#14b8a6', '#6366f1'];
+  private defaultColors = ['#0E7A4B', '#D9534A', '#3b82f6', '#f59e0b', '#8b5cf6', '#ec4899', '#06b6d4', '#f97316', '#14b8a6', '#14261F'];
 
   ngOnInit(): void {
     this.perfilService.getPerfil().subscribe(perfil => {
@@ -144,8 +144,8 @@ export class AnalisisGastosComponent implements OnInit {
       datasets: [{
         label: 'Gasto Acumulado',
         data: acumulado,
-        borderColor: '#ef4444',
-        backgroundColor: 'rgba(239, 68, 68, 0.15)',
+        borderColor: '#D9534A',
+        backgroundColor: 'rgba(217, 83, 74, 0.15)',
         fill: true,
         tension: 0.4,
         pointRadius: 2,

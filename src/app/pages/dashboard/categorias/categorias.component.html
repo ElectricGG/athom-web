@@ -1,11 +1,11 @@
 <p-toast />
 <p-confirmDialog />
 
-<div class="p-4 lg:p-6 space-y-6">
+<div class="p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl">
     <!-- Header -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-            <h1 class="text-2xl lg:text-3xl font-bold text-gray-900">Categorías</h1>
+            <h1 class="font-display font-extrabold tracking-tight text-3xl lg:text-4xl text-gray-900">Categorías</h1>
             <p class="text-gray-500 mt-1">Gestiona las categorías de tus ingresos y gastos</p>
         </div>
         <div class="flex flex-col sm:flex-row gap-3">
@@ -14,12 +14,12 @@
                 <input pInputText type="text" (input)="dt.filterGlobal($any($event.target).value, 'contains')"
                     placeholder="Buscar..." class="w-full sm:w-64" />
             </p-iconfield>
-            <p-button label="Nueva categoría" icon="pi pi-plus" severity="success" (onClick)="abrirDialogoNuevo()" />
+            <p-button label="Nueva categoría" icon="pi pi-plus" (onClick)="abrirDialogoNuevo()" />
         </div>
     </div>
 
     <!-- Table -->
-    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+    <div class="bg-white rounded-2xl border border-gray-200/70 overflow-hidden">
         <p-table #dt [value]="categorias" [loading]="isLoading" styleClass="p-datatable-sm"
             [globalFilterFields]="['nombreCategoria', 'tipoCategoria', 'etiqueta']">
             <ng-template pTemplate="header">
@@ -114,7 +114,7 @@
     <ng-template pTemplate="footer">
         <p-button label="Cancelar" severity="secondary" [text]="true" (onClick)="showDialog = false"
             [disabled]="isSaving" />
-        <p-button [label]="isEditing ? 'Guardar cambios' : 'Crear categoría'" severity="success" (onClick)="guardar()"
+        <p-button [label]="isEditing ? 'Guardar cambios' : 'Crear categoría'" (onClick)="guardar()"
             [loading]="isSaving" [disabled]="form.invalid" />
     </ng-template>
 </p-dialog>

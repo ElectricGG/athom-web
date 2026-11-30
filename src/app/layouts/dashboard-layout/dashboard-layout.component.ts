@@ -1,25 +1,29 @@
 import { Component, signal, inject, computed } from '@angular/core';
-import { CommonModule, AsyncPipe } from '@angular/common'; // Import AsyncPipe
+import { AsyncPipe } from '@angular/common';
 import { RouterLink, RouterLinkActive, RouterOutlet, Router } from '@angular/router';
+import { NgTemplateOutlet } from '@angular/common';
 import { DrawerModule } from 'primeng/drawer';
-import { ButtonModule } from 'primeng/button';
 import { AuthService } from '../../services/auth.service';
 import { PerfilService } from '../../services/perfil.service';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 
+interface ItemMenu {
+  ruta: string;
+  etiqueta: string;
+  icono: string;
+  exacto?: boolean;
+}
+
+interface GrupoMenu {
+  titulo: string;
+  items: ItemMenu[];
+}
+
 @Component({
   selector: 'app-dashboard-layout',
   standalone: true,
-  imports: [
-    CommonModule,
-    RouterLink,
-    RouterLinkActive,
-    RouterOutlet,
-    DrawerModule,
-    ButtonModule,
-    AsyncPipe // Add AsyncPipe
-  ],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet, NgTemplateOutlet, DrawerModule, AsyncPipe],
   templateUrl: './dashboard-layout.component.html'
 })
 export class DashboardLayoutComponent {
@@ -33,10 +37,41 @@ export class DashboardLayoutComponent {
 
   // Plan derivado del estado compartido del perfil; se actualiza solo cuando el
   // perfil cambia (ej: tras confirmar la suscripción al volver del checkout).
-  userPlan = computed<'free' | 'premium' | 'max'>(() => {
+  esPremium = computed(() => {
     const plan = this.perfilService.perfil()?.planNombre?.toLowerCase();
-    return plan === 'max' ? 'max' : plan === 'premium' ? 'premium' : 'free';
+    return plan === 'premium' || plan === 'max';
   });
+
+  // Evita mostrar "Plan gratis" mientras el perfil todavía está cargando.
+  perfilCargado = computed(() => !!this.perfilService.perfil());
+
+  readonly grupos: GrupoMenu[] = [
+    {
+      titulo: 'Tu dinero',
+      items: [
+        { ruta: '/dashboard', etiqueta: 'Inicio', icono: 'pi-home', exacto: true },
+        { ruta: '/dashboard/gastos', etiqueta: 'Gastos', icono: 'pi-arrow-down' },
+        { ruta: '/dashboard/ingresos', etiqueta: 'Ingresos', icono: 'pi-arrow-up' },
+        { ruta: '/dashboard/presupuestos', etiqueta: 'Presupuestos', icono: 'pi-calculator' },
+        { ruta: '/dashboard/categorias', etiqueta: 'Categorías', icono: 'pi-tags' },
+      ]
+    },
+    {
+      titulo: 'Planifica',
+      items: [
+        { ruta: '/dashboard/metas', etiqueta: 'Metas de ahorro', icono: 'pi-flag' },
+        { ruta: '/dashboard/recordatorios', etiqueta: 'Recordatorios', icono: 'pi-clock' },
+        { ruta: '/dashboard/asesoria-ia', etiqueta: 'Pregúntale a Mia', icono: 'pi-comments' },
+      ]
+    }
+  ];
+
+  readonly reportes: ItemMenu[] = [
+    { ruta: '/dashboard/reportes/resumen', etiqueta: 'Resumen financiero', icono: 'pi-chart-line' },
+    { ruta: '/dashboard/reportes/gastos', etiqueta: 'Análisis de gastos', icono: 'pi-chart-pie' },
+    { ruta: '/dashboard/reportes/presupuesto', etiqueta: 'Presupuesto vs. real', icono: 'pi-sliders-h' },
+    { ruta: '/dashboard/reportes/tendencia', etiqueta: 'Tendencia por categoría', icono: 'pi-chart-scatter' },
+  ];
 
   constructor() {
     // Carga inicial del perfil al estado compartido.
@@ -45,10 +80,6 @@ export class DashboardLayoutComponent {
 
   userName$: Observable<string> = this.authService.currentUserData.pipe(
     map(user => user ? user.nombreUsuario : 'Invitado')
-  );
-
-  userPhone$: Observable<string> = this.authService.currentUserData.pipe(
-    map(user => user ? user.numeroWhatsapp : '')
   );
 
   userInitial$: Observable<string> = this.userName$.pipe(

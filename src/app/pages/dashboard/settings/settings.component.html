@@ -1,10 +1,10 @@
 <p-toast />
 <p-confirmDialog />
 
-<div class="p-4 lg:p-6 space-y-6">
+<div class="p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl">
   <!-- Header -->
   <div>
-    <h1 class="text-2xl lg:text-3xl font-bold text-gray-900">Configuración</h1>
+    <h1 class="font-display font-extrabold tracking-tight text-3xl lg:text-4xl text-gray-900">Configuración</h1>
     <p class="text-gray-500 mt-1">Gestiona tu cuenta y preferencias</p>
   </div>
 
@@ -12,7 +12,7 @@
     <!-- Main Settings -->
     <div class="lg:col-span-2 space-y-6">
       <!-- Profile Section -->
-      <div class="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm">
+      <div class="bg-white rounded-2xl p-4 border border-gray-200/70">
         <div class="flex items-center justify-between mb-3">
           <h2 class="text-base font-semibold text-gray-900">Perfil</h2>
           @if (isLoading) {
@@ -31,7 +31,7 @@
           <form [formGroup]="perfilForm" (ngSubmit)="guardarPerfil()">
             <!-- Avatar -->
             <div class="flex items-center gap-3 mb-4">
-              <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl flex items-center justify-center text-white text-xl font-bold">
+              <div class="w-12 h-12 bg-tinta rounded-xl flex items-center justify-center text-white text-xl font-bold">
                 {{ getUserInitial() }}
               </div>
               <div>
@@ -89,7 +89,7 @@
               <p-button
                 type="submit"
                 label="Guardar cambios"
-                severity="success"
+               
                 size="small"
                 [loading]="isSaving"
                 [disabled]="perfilForm.invalid || isSaving"
@@ -100,7 +100,7 @@
       </div>
 
       <!-- Email Integration -->
-      <div class="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm">
+      <div class="bg-white rounded-2xl p-4 border border-gray-200/70">
         <div class="flex items-center justify-between mb-3">
           <h2 class="text-base font-semibold text-gray-900">Integración de Email</h2>
           @if (isLoadingEmailIntegration) {
@@ -181,7 +181,7 @@
 
       <!-- Miembros Familiares (solo Premium) -->
       @if (isPremium) {
-        <div class="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm">
+        <div class="bg-white rounded-2xl p-4 border border-gray-200/70">
           <div class="flex items-center justify-between mb-3">
             <div>
               <h2 class="text-base font-semibold text-gray-900">Miembros Familiares</h2>
@@ -273,7 +273,7 @@
                   />
                   <p-button
                     label="Agregar"
-                    severity="success"
+                   
                     size="small"
                     icon="pi pi-check"
                     [loading]="isAddingMiembro"
@@ -290,7 +290,7 @@
                 <p-button
                   label="Agregar miembro"
                   icon="pi pi-plus"
-                  severity="success"
+                 
                   [outlined]="true"
                   size="small"
                   (onClick)="toggleAddMiembroForm()"
@@ -302,7 +302,7 @@
       }
 
       <!-- Notifications -->
-      <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
+      <div class="bg-white rounded-2xl p-6 border border-gray-200/70">
         <div class="flex items-center justify-between mb-4">
           <h2 class="text-lg font-semibold text-gray-900">Notificaciones</h2>
           @if (isLoadingNotifications || isSavingNotifications) {
@@ -346,7 +346,7 @@
     <div class="space-y-6">
       <!-- Current Plan -->
       @if (isMax) {
-        <div class="bg-gradient-to-br from-amber-500 to-orange-600 rounded-2xl p-6 text-white">
+        <div class="bg-tinta rounded-2xl p-6 text-white">
           <div class="flex items-center gap-2 mb-4">
             <i class="pi pi-bolt text-yellow-200"></i>
             <span class="font-semibold">Plan Max</span>
@@ -354,12 +354,12 @@
           <div class="mt-2 space-y-3 text-sm">
             @if (perfil?.fechaProximoCobro) {
               <div class="flex items-center justify-between">
-                <span class="text-amber-100">{{ perfil?.esTrialActivo ? 'Fin del periodo de prueba' : 'Próximo cobro' }}</span>
+                <span class="text-white/70">{{ perfil?.esTrialActivo ? 'Fin del periodo de prueba' : 'Próximo cobro' }}</span>
                 <span class="font-semibold">{{ formatDate(perfil!.fechaProximoCobro) }}</span>
               </div>
             }
             <div class="flex items-center justify-between">
-              <span class="text-amber-100">Monto del plan</span>
+              <span class="text-white/70">Monto del plan</span>
               <span class="font-semibold text-lg">{{ formatCurrency(perfil?.precioMensual ?? null) }}/mes</span>
             </div>
           </div>
@@ -376,7 +376,7 @@
           }
         </div>
       } @else if (isPremium) {
-        <div class="bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl p-6 text-white">
+        <div class="bg-tinta rounded-2xl p-6 text-white">
           <div class="flex items-center gap-2 mb-4">
             <i class="pi pi-star-fill text-yellow-300"></i>
             <span class="font-semibold">Plan Premium</span>
@@ -384,12 +384,12 @@
           <div class="mt-2 space-y-3 text-sm">
             @if (perfil?.fechaProximoCobro) {
               <div class="flex items-center justify-between">
-                <span class="text-green-100">{{ perfil?.esTrialActivo ? 'Fin del periodo de prueba' : 'Próximo cobro' }}</span>
+                <span class="text-white/70">{{ perfil?.esTrialActivo ? 'Fin del periodo de prueba' : 'Próximo cobro' }}</span>
                 <span class="font-semibold">{{ formatDate(perfil!.fechaProximoCobro) }}</span>
               </div>
             }
             <div class="flex items-center justify-between">
-              <span class="text-green-100">Monto del plan</span>
+              <span class="text-white/70">Monto del plan</span>
               <span class="font-semibold text-lg">{{ formatCurrency(perfil?.precioMensual ?? null) }}/mes</span>
             </div>
           </div>
@@ -406,7 +406,7 @@
           }
         </div>
       } @else {
-        <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
+        <div class="bg-white rounded-2xl p-6 border border-gray-200/70">
           <div class="flex items-center gap-2 mb-3">
             <i class="pi pi-box text-gray-400"></i>
             <span class="font-semibold text-gray-900">Plan Gratuito</span>
@@ -418,7 +418,7 @@
             <p-button
               label="Mejorar a Premium"
               icon="pi pi-star"
-              severity="success"
+             
               styleClass="w-full"
               [loading]="isCheckingOut"
               (click)="obtenerPremium()"
@@ -428,8 +428,8 @@
       }
 
       <!-- Quick Actions -->
-      <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
-        <h3 class="font-semibold text-gray-900 mb-4">Acciones rápidas</h3>
+      <div class="bg-white rounded-2xl p-6 border border-gray-200/70">
+        <h3 class="font-display font-bold text-lg text-gray-900 mb-4">Acciones rápidas</h3>
         <div class="space-y-2">
           <button class="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-gray-50 rounded-xl transition-colors">
             <i class="pi pi-envelope text-gray-400"></i>

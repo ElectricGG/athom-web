@@ -1,7 +1,7 @@
 <p-toast />
 <p-confirmDialog />
 
-<div class="p-4 lg:p-6 space-y-6">
+<div class="p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl">
   @if (!presupuestoSeleccionado()) {
     <!-- ==================== -->
     <!-- VISTA: LISTA DE PRESUPUESTOS -->
@@ -10,13 +10,13 @@
     <!-- Header -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
       <div>
-        <h1 class="text-2xl lg:text-3xl font-bold text-gray-900">Presupuestos</h1>
+        <h1 class="font-display font-extrabold tracking-tight text-3xl lg:text-4xl text-gray-900">Presupuestos</h1>
         <p class="text-gray-500 mt-1">Gestiona tus presupuestos mensuales</p>
       </div>
       <p-button
         label="Nuevo presupuesto"
         icon="pi pi-plus"
-        severity="success"
+       
         (onClick)="abrirDialogoNuevoPresupuesto()"
       />
     </div>
@@ -25,7 +25,7 @@
       <!-- Loading State -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         @for (i of [1, 2, 3]; track i) {
-          <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm animate-pulse">
+          <div class="bg-white rounded-2xl p-5 border border-gray-200/70 animate-pulse">
             <div class="h-6 bg-gray-200 rounded w-3/4 mb-3"></div>
             <div class="h-4 bg-gray-200 rounded w-1/2 mb-4"></div>
             <div class="h-2 bg-gray-200 rounded w-full mb-2"></div>
@@ -35,7 +35,7 @@
       </div>
     } @else if (presupuestos().length === 0) {
       <!-- Empty State -->
-      <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-12 text-center">
+      <div class="bg-white rounded-2xl border border-gray-200/70 p-12 text-center">
         <div class="w-20 h-20 mx-auto bg-gray-100 rounded-full flex items-center justify-center mb-4">
           <i class="pi pi-calculator text-4xl text-gray-400"></i>
         </div>
@@ -46,7 +46,7 @@
         <p-button
           label="Crear primer presupuesto"
           icon="pi pi-plus"
-          severity="success"
+         
           (onClick)="abrirDialogoNuevoPresupuesto()"
         />
       </div>
@@ -55,7 +55,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         @for (presupuesto of presupuestos(); track presupuesto.presupuestoId) {
           <div
-            class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 hover:shadow-md hover:border-emerald-200 transition-all cursor-pointer group"
+            class="bg-white rounded-2xl border border-gray-200/70 p-5 hover:shadow-md hover:border-emerald-200 transition-all cursor-pointer group"
             (click)="seleccionarPresupuesto(presupuesto)"
           >
             <!-- Header del card -->
@@ -150,7 +150,7 @@
           <i class="pi pi-arrow-left"></i>
           <span class="text-sm font-medium">Volver a presupuestos</span>
         </button>
-        <h1 class="text-2xl lg:text-3xl font-bold text-gray-900">{{ presupuestoSeleccionado()?.nombre }}</h1>
+        <h1 class="font-display font-extrabold tracking-tight text-3xl lg:text-4xl text-gray-900">{{ presupuestoSeleccionado()?.nombre }}</h1>
         <p class="text-gray-500 mt-1 capitalize">{{ formatearMesAnio(presupuestoSeleccionado()!.mes, presupuestoSeleccionado()!.anio) }}</p>
       </div>
       <div class="flex items-center gap-2">
@@ -164,7 +164,7 @@
         <p-button
           label="Agregar categoría"
           icon="pi pi-plus"
-          severity="success"
+         
           (onClick)="abrirDialogoNuevaCategoria()"
           [disabled]="categoriasDisponibles().length === 0"
         />
@@ -175,7 +175,7 @@
       <!-- Loading State -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         @for (i of [1, 2, 3, 4]; track i) {
-          <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm animate-pulse">
+          <div class="bg-white rounded-2xl p-5 border border-gray-200/70 animate-pulse">
             <div class="h-4 bg-gray-200 rounded w-24 mb-2"></div>
             <div class="h-8 bg-gray-200 rounded w-32"></div>
           </div>
@@ -184,15 +184,15 @@
     } @else {
       <!-- Summary Cards -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-2xl p-5 text-white">
-          <p class="text-emerald-100 text-sm font-medium mb-1">Total presupuestado</p>
+        <div class="bg-tinta rounded-2xl p-5 text-white">
+          <p class="text-white/70 text-sm font-medium mb-1">Total presupuestado</p>
           <p class="text-2xl font-bold">{{ cs }} {{ (resumen()?.totalPresupuestado ?? 0) | number:'1.2-2' }}</p>
-          <p class="text-emerald-100 text-sm mt-2">
+          <p class="text-white/70 text-sm mt-2">
             {{ resumen()?.categoriasConPresupuesto ?? 0 }} categorías
           </p>
         </div>
 
-        <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+        <div class="bg-white rounded-2xl p-5 border border-gray-200/70">
           <p class="text-gray-500 text-sm font-medium mb-1">Total gastado</p>
           <p class="text-2xl font-bold text-gray-900">{{ cs }} {{ (resumen()?.totalGastado ?? 0) | number:'1.2-2' }}</p>
           <p class="text-sm mt-2" [class]="(resumen()?.porcentajeUtilizado ?? 0) >= 80 ? 'text-red-500' : 'text-gray-500'">
@@ -200,7 +200,7 @@
           </p>
         </div>
 
-        <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+        <div class="bg-white rounded-2xl p-5 border border-gray-200/70">
           <p class="text-gray-500 text-sm font-medium mb-1">Disponible</p>
           <p class="text-2xl font-bold" [class]="(resumen()?.disponible ?? 0) >= 0 ? 'text-emerald-600' : 'text-red-600'">
             {{ cs }} {{ (resumen()?.disponible ?? 0) | number:'1.2-2' }}
@@ -214,7 +214,7 @@
           </p>
         </div>
 
-        <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+        <div class="bg-white rounded-2xl p-5 border border-gray-200/70">
           <p class="text-gray-500 text-sm font-medium mb-1">Sin presupuesto</p>
           <p class="text-2xl font-bold text-gray-900">{{ resumen()?.categoriasSinPresupuesto ?? 0 }}</p>
           <p class="text-gray-500 text-sm mt-2">categorías</p>
@@ -222,9 +222,9 @@
       </div>
 
       <!-- Progress Overview -->
-      <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+      <div class="bg-white rounded-2xl p-5 border border-gray-200/70">
         <div class="flex items-center justify-between mb-3">
-          <h3 class="font-semibold text-gray-900">Progreso general</h3>
+          <h3 class="font-display font-bold text-lg text-gray-900">Progreso general</h3>
           <span class="text-sm font-medium" [class]="(resumen()?.porcentajeUtilizado ?? 0) >= 100 ? 'text-red-600' : 'text-gray-600'">
             {{ resumen()?.porcentajeUtilizado ?? 0 }}%
           </span>
@@ -249,7 +249,7 @@
         </div>
 
         @if (categorias().length === 0) {
-          <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-8 text-center">
+          <div class="bg-white rounded-2xl border border-gray-200/70 p-8 text-center">
             <i class="pi pi-folder-open text-4xl text-gray-300 mb-3"></i>
             <p class="text-gray-500">No hay categorías en este presupuesto</p>
             <p class="text-sm text-gray-400 mt-1">Agrega categorías para empezar a planificar</p>
@@ -257,7 +257,7 @@
         } @else {
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
             @for (cat of categoriasOrdenadas(); track cat.presupuestoCategoriaId) {
-              <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 hover:shadow-md transition-shadow">
+              <div class="bg-white rounded-2xl border border-gray-200/70 p-5 hover:shadow-md transition-shadow">
                 <div class="flex items-start justify-between mb-4">
                   <div class="flex items-center gap-3">
                     <div
@@ -448,7 +448,7 @@
     />
     <p-button
       [label]="isEditingPresupuesto() ? 'Actualizar' : 'Crear'"
-      severity="success"
+     
       (onClick)="guardarPresupuesto()"
       [loading]="isSaving()"
       [disabled]="isSaving()"
@@ -537,7 +537,7 @@
     />
     <p-button
       [label]="isEditingCategoria() ? 'Actualizar' : 'Agregar'"
-      severity="success"
+     
       (onClick)="guardarCategoria()"
       [loading]="isSaving()"
       [disabled]="isSaving()"
@@ -618,7 +618,7 @@
     />
     <p-button
       label="Duplicar"
-      severity="success"
+     
       icon="pi pi-copy"
       (onClick)="duplicarPresupuesto()"
       [loading]="isSaving()"

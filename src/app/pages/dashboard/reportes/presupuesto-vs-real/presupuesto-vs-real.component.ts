@@ -95,9 +95,9 @@ export class PresupuestoVsRealComponent implements OnInit {
 
     const coloresGastado = categorias.map(c => {
       const pct = c.monto > 0 ? (c.montoGastado / c.monto) * 100 : 0;
-      if (pct > 100) return '#ef4444';
+      if (pct > 100) return '#D9534A';
       if (pct >= 80) return '#f59e0b';
-      return '#22c55e';
+      return '#0E7A4B';
     });
 
     this.chartData = {
@@ -106,7 +106,7 @@ export class PresupuestoVsRealComponent implements OnInit {
         {
           label: 'Presupuestado',
           data: presupuestado,
-          backgroundColor: '#d1d5db',
+          backgroundColor: '#D6DEDA',
           borderRadius: 6
         },
         {

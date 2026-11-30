@@ -27,8 +27,8 @@ const OTROS_COLOR = '#9ca3af';
 
             <!-- Center Text -->
             <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-              <span class="text-gray-400 text-[10px] font-bold uppercase tracking-wider">Total</span>
-              <span class="text-xl font-black text-gray-900 leading-tight">
+              <span class="text-gray-500 text-xs">Total</span>
+              <span class="font-display text-xl font-extrabold text-gray-900 leading-tight tabular-nums">
                 {{ currencySymbol }} {{ totalExpenses | number:'1.2-2' }}
               </span>
             </div>
@@ -59,10 +59,10 @@ const OTROS_COLOR = '#9ca3af';
                   <!-- Info -->
                   <div class="flex flex-1 min-w-0 items-center justify-between gap-2">
                     <div class="flex items-center min-w-0 flex-1">
-                      <span class="text-[11px] font-bold text-gray-700 truncate mr-1.5">{{ item.nombre }}</span>
-                      <span class="text-[9px] font-bold text-gray-400 shrink-0">{{ item.porcentaje }}%</span>
+                      <span class="text-sm text-gray-800 truncate mr-2">{{ item.nombre }}</span>
+                      <span class="text-xs text-gray-500 tabular-nums shrink-0">{{ item.porcentaje }}%</span>
                     </div>
-                    <span class="text-[11px] font-black text-gray-900 shrink-0">{{ currencySymbol }}{{ item.monto | number:'1.2-2' }}</span>
+                    <span class="text-sm font-semibold text-gray-900 tabular-nums shrink-0">{{ currencySymbol }}{{ item.monto | number:'1.2-2' }}</span>
                   </div>
                 </div>
               }
@@ -210,9 +210,9 @@ export class ExpenseDonutChartComponent implements OnInit, OnChanges {
           enabled: true,
           padding: 8,
           backgroundColor: 'rgba(255, 255, 255, 0.95)',
-          titleColor: '#111827',
-          bodyColor: '#4b5563',
-          borderColor: '#e5e7eb',
+          titleColor: '#14261F',
+          bodyColor: '#47564F',
+          borderColor: '#D6DEDA',
           borderWidth: 1,
           boxPadding: 4,
           usePointStyle: true,

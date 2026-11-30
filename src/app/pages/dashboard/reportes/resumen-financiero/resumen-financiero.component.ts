@@ -127,8 +127,8 @@ export class ResumenFinancieroComponent implements OnInit {
         {
           label: 'Ingresos',
           data: data.map(d => d.totalIngresos),
-          borderColor: '#22c55e',
-          backgroundColor: 'rgba(34, 197, 94, 0.1)',
+          borderColor: '#0E7A4B',
+          backgroundColor: 'rgba(14, 122, 75, 0.1)',
           fill: false,
           tension: 0.4,
           pointRadius: 4,
@@ -137,8 +137,8 @@ export class ResumenFinancieroComponent implements OnInit {
         {
           label: 'Gastos',
           data: data.map(d => d.totalGastos),
-          borderColor: '#ef4444',
-          backgroundColor: 'rgba(239, 68, 68, 0.1)',
+          borderColor: '#D9534A',
+          backgroundColor: 'rgba(217, 83, 74, 0.1)',
           fill: false,
           tension: 0.4,
           pointRadius: 4,
@@ -147,8 +147,8 @@ export class ResumenFinancieroComponent implements OnInit {
         {
           label: 'Balance',
           data: data.map(d => d.totalIngresos - d.totalGastos),
-          borderColor: '#6366f1',
-          backgroundColor: 'rgba(99, 102, 241, 0.1)',
+          borderColor: '#14261F',
+          backgroundColor: 'rgba(20, 38, 31, 0.08)',
           borderDash: [5, 5],
           fill: false,
           tension: 0.4,

@@ -49,7 +49,7 @@ export class TendenciaCategoriaComponent implements OnInit {
   chartData: any = {};
   chartOptions: any = {};
 
-  private defaultColors = ['#22c55e', '#ef4444', '#3b82f6', '#f59e0b', '#8b5cf6', '#ec4899', '#06b6d4', '#f97316', '#14b8a6', '#6366f1'];
+  private defaultColors = ['#0E7A4B', '#D9534A', '#3b82f6', '#f59e0b', '#8b5cf6', '#ec4899', '#06b6d4', '#f97316', '#14b8a6', '#14261F'];
 
   ngOnInit(): void {
     this.perfilService.getPerfil().subscribe(perfil => {

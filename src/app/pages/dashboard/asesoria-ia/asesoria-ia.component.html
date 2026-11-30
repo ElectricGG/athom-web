@@ -4,8 +4,8 @@
   <!-- Header -->
   <div class="flex items-center justify-between mb-4">
     <div>
-      <h1 class="text-2xl lg:text-3xl font-bold text-gray-900">Asesoría IA</h1>
-      <p class="text-gray-500 mt-1">Tu asistente financiero inteligente</p>
+      <h1 class="font-display font-extrabold tracking-tight text-3xl lg:text-4xl text-gray-900">Pregúntale a Mia</h1>
+      <p class="text-gray-500 mt-1">Pregúntale lo que quieras sobre tus gastos, presupuestos y metas</p>
     </div>
     <div class="flex items-center gap-3">
       <button
@@ -24,7 +24,7 @@
   </div>
 
   <!-- Chat Container -->
-  <div class="flex-1 bg-white rounded-2xl border border-gray-100 shadow-sm flex flex-col overflow-hidden">
+  <div class="flex-1 bg-white rounded-2xl border border-gray-200/70 flex flex-col overflow-hidden">
     <!-- Chat Messages -->
     <div class="flex-1 overflow-y-auto p-4 space-y-4" #chatContainer>
       <!-- Loading History -->
@@ -48,14 +48,14 @@
               </div>
               <p class="text-xs text-gray-400 mt-1 mr-2">{{ message.time }}</p>
             </div>
-            <div class="w-10 h-10 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl flex items-center justify-center flex-shrink-0 text-white font-bold">
+            <div class="w-10 h-10 bg-tinta rounded-xl flex items-center justify-center flex-shrink-0 text-white font-bold">
               <i class="pi pi-user"></i>
             </div>
           </div>
         } @else {
           <!-- Assistant Message -->
           <div class="flex gap-3">
-            <div class="w-10 h-10 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl flex items-center justify-center flex-shrink-0">
+            <div class="w-10 h-10 bg-tinta rounded-xl flex items-center justify-center flex-shrink-0">
               <i class="pi pi-sparkles text-white"></i>
             </div>
             <div class="flex-1">
@@ -83,7 +83,7 @@
       <!-- Typing Indicator -->
       @if (isTyping) {
         <div class="flex gap-3">
-          <div class="w-10 h-10 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl flex items-center justify-center flex-shrink-0">
+          <div class="w-10 h-10 bg-tinta rounded-xl flex items-center justify-center flex-shrink-0">
             <i class="pi pi-sparkles text-white"></i>
           </div>
           <div class="bg-gray-50 rounded-2xl rounded-tl-none p-4">
@@ -149,7 +149,7 @@
         </div>
         <p-button
           icon="pi pi-send"
-          severity="success"
+         
           [rounded]="true"
           (onClick)="sendMessage()"
           [disabled]="!newMessage.trim() || isTyping"

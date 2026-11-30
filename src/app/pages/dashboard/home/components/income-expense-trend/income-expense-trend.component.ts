@@ -20,10 +20,10 @@ interface MonthOption {
   standalone: true,
   imports: [CommonModule, FormsModule, ChartModule, DecimalPipe],
   template: `
-    <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+    <div class="bg-white rounded-2xl p-5 border border-gray-200/70">
       <!-- Header -->
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
-        <h3 class="font-semibold text-gray-900">Ingresos vs Gastos</h3>
+        <h3 class="font-display font-bold text-lg text-gray-900">Ingresos vs Gastos</h3>
 
         <!-- Tab pills -->
         <div class="flex items-center gap-2">
@@ -98,7 +98,7 @@ interface MonthOption {
               : 'bg-gray-50 text-gray-400 border-gray-200'"
             class="px-2.5 py-1 text-[11px] font-semibold rounded-full border transition-all flex items-center gap-1"
           >
-            <span class="w-2 h-2 rounded-full" [class]="showIngresos ? 'bg-emerald-500' : 'bg-gray-300'"></span>
+            <span class="w-2 h-2 rounded-full" [class]="showIngresos ? 'bg-green-600' : 'bg-gray-300'"></span>
             Ingresos
           </button>
           <button
@@ -108,7 +108,7 @@ interface MonthOption {
               : 'bg-gray-50 text-gray-400 border-gray-200'"
             class="px-2.5 py-1 text-[11px] font-semibold rounded-full border transition-all flex items-center gap-1"
           >
-            <span class="w-2 h-2 rounded-full" [class]="showGastos ? 'bg-red-400' : 'bg-gray-300'"></span>
+            <span class="w-2 h-2 rounded-full" [class]="showGastos ? 'bg-[#D9534A]' : 'bg-gray-300'"></span>
             Gastos
           </button>
         </div>
@@ -135,7 +135,7 @@ interface MonthOption {
           <div class="grid grid-cols-2 gap-4 mt-4 pt-4 border-t border-gray-100">
             @if (showIngresos) {
               <div class="flex items-center gap-2">
-                <div class="w-3 h-3 rounded-full bg-emerald-500"></div>
+                <div class="w-3 h-3 rounded-full bg-green-600"></div>
                 <div>
                   <p class="text-[11px] text-gray-500">Total ingresos</p>
                   <p class="text-sm font-bold text-gray-900">{{ currencySymbol }} {{ totalIngresos | number:'1.0-0' }}</p>
@@ -144,7 +144,7 @@ interface MonthOption {
             }
             @if (showGastos) {
               <div class="flex items-center gap-2">
-                <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                <div class="w-3 h-3 rounded-full bg-[#D9534A]"></div>
                 <div>
                   <p class="text-[11px] text-gray-500">Total gastos</p>
                   <p class="text-sm font-bold text-gray-900">{{ currencySymbol }} {{ totalGastos | number:'1.0-0' }}</p>
@@ -332,8 +332,8 @@ export class IncomeExpenseTrendComponent implements OnInit {
       datasets.push({
         label: 'Ingresos',
         data: ingresosData,
-        backgroundColor: '#10b981',
-        hoverBackgroundColor: '#059669',
+        backgroundColor: '#0E7A4B',
+        hoverBackgroundColor: '#0A5E3A',
         borderRadius: 6,
         borderSkipped: false,
         barPercentage: isMonthly ? 0.7 : 0.8,
@@ -344,8 +344,8 @@ export class IncomeExpenseTrendComponent implements OnInit {
       datasets.push({
         label: 'Gastos',
         data: gastosData,
-        backgroundColor: '#f87171',
-        hoverBackgroundColor: '#ef4444',
+        backgroundColor: '#D9534A',
+        hoverBackgroundColor: '#B3261E',
         borderRadius: 6,
         borderSkipped: false,
         barPercentage: isMonthly ? 0.7 : 0.8,
@@ -368,9 +368,9 @@ export class IncomeExpenseTrendComponent implements OnInit {
         },
         tooltip: {
           backgroundColor: 'rgba(255, 255, 255, 0.95)',
-          titleColor: '#111827',
-          bodyColor: '#4b5563',
-          borderColor: '#e5e7eb',
+          titleColor: '#14261F',
+          bodyColor: '#47564F',
+          borderColor: '#D6DEDA',
           borderWidth: 1,
           padding: 12,
           boxPadding: 6,
@@ -387,7 +387,7 @@ export class IncomeExpenseTrendComponent implements OnInit {
           grid: { display: false },
           ticks: {
             font: { size: isMonthly ? 11 : 9, weight: '500' },
-            color: '#9ca3af',
+            color: '#5A6B63',
             maxRotation: 0,
             autoSkip: !isMonthly
           },
@@ -396,12 +396,12 @@ export class IncomeExpenseTrendComponent implements OnInit {
         y: {
           beginAtZero: true,
           grid: {
-            color: '#f3f4f6',
+            color: '#E8EDEA',
             drawBorder: false
           },
           ticks: {
             font: { size: 10 },
-            color: '#9ca3af',
+            color: '#5A6B63',
             callback: (value: number) => {
               if (value >= 1000) {
                 return `${this.currencySymbol}${(value / 1000).toFixed(1)}k`;

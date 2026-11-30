@@ -4,7 +4,7 @@ import { provideAnimationsAsync } from '@angular/platform-browser/animations/asy
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { providePrimeNG } from 'primeng/config';
 import { provideMarkdown } from 'ngx-markdown';
-import Aura from '@primeng/themes/aura';
+import { MiaPreset } from './theme/mia-preset';
 import localeEs from '@angular/common/locales/es';
 import { registerLocaleData } from '@angular/common';
 import { routes } from './app.routes';
@@ -24,7 +24,7 @@ export const appConfig: ApplicationConfig = {
     { provide: LOCALE_ID, useValue: 'es' },
     providePrimeNG({
       theme: {
-        preset: Aura,
+        preset: MiaPreset,
         options: {
           darkModeSelector: '.dark-mode',
           cssLayer: {

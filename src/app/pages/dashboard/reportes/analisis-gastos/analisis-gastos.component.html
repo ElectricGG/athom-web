@@ -1,29 +1,29 @@
-<div class="p-4 lg:p-6 space-y-6">
+<div class="p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl">
   <!-- Header -->
   <div>
-    <h1 class="text-2xl font-bold text-gray-900">Análisis de Gastos</h1>
+    <h1 class="font-display font-extrabold tracking-tight text-3xl lg:text-4xl text-gray-900">Análisis de Gastos</h1>
     <p class="text-sm text-gray-500 mt-1">Distribución y tendencia de gastos por categoría</p>
   </div>
 
   <!-- Filtros -->
   <div class="date-sm bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex flex-wrap items-end gap-4">
     <div class="flex flex-col gap-1">
-      <label class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Desde</label>
+      <label class="text-[13px] font-medium text-gray-500 tracking-wider">Desde</label>
       <p-datepicker [(ngModel)]="fechaDesde" dateFormat="dd/mm/yy" placeholder="Desde"
         [showIcon]="true" appendTo="body" (onSelect)="cargarDatos()" />
     </div>
     <div class="flex flex-col gap-1">
-      <label class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Hasta</label>
+      <label class="text-[13px] font-medium text-gray-500 tracking-wider">Hasta</label>
       <p-datepicker [(ngModel)]="fechaHasta" dateFormat="dd/mm/yy" placeholder="Hasta"
         [showIcon]="true" appendTo="body" (onSelect)="cargarDatos()" />
     </div>
     <div class="flex flex-col gap-1">
-      <label class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Categorías</label>
+      <label class="text-[13px] font-medium text-gray-500 tracking-wider">Categorías</label>
       <p-multiselect [(ngModel)]="categoriasSeleccionadas" [options]="categorias"
         optionLabel="nombreCategoria" placeholder="Todas" [maxSelectedLabels]="2"
         selectedItemsLabel="{0} categorías" (onChange)="cargarDatos()" />
     </div>
-    <p-button icon="pi pi-file-excel" label="Excel" severity="success" [outlined]="true"
+    <p-button icon="pi pi-file-excel" label="Excel" [outlined]="true"
       (onClick)="exportarExcel()" size="small" />
   </div>
 
@@ -39,7 +39,7 @@
   } @else {
     <!-- Total card -->
     <div class="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 inline-block">
-      <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Total Gastos del Periodo</p>
+      <p class="text-xs font-semibold text-gray-400">Total Gastos del Periodo</p>
       <p class="text-2xl font-bold mt-1 text-red-600">{{ formatCurrency(totalGastos()) }}</p>
     </div>
 
