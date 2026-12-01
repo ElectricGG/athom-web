@@ -40,6 +40,10 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/dashboard/presupuestos/presupuestos.component').then(m => m.PresupuestosComponent)
       },
       {
+        path: 'deudas',
+        loadComponent: () => import('./pages/dashboard/deudas/deudas.component').then(m => m.DeudasComponent)
+      },
+      {
         path: 'metas',
         loadComponent: () => import('./pages/dashboard/metas/metas.component').then(m => m.MetasComponent)
       },

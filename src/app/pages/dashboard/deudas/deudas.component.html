@@ -1,0 +1,467 @@
+<p-toast />
+<p-confirmDialog [style]="{ width: '440px', maxWidth: '92vw' }" />
+<p-menu #menu [model]="menuItems" [popup]="true" appendTo="body" />
+
+<div class="p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl">
+  <!-- Encabezado -->
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div>
+      <h1 class="font-display font-extrabold tracking-tight text-3xl lg:text-4xl text-gray-900">Deudas</h1>
+      <p class="text-gray-500 mt-1">Tarjetas, préstamos y lo que le debes a alguien</p>
+    </div>
+    <p-button label="Nueva deuda" icon="pi pi-plus" (onClick)="nuevaDeuda()" />
+  </div>
+
+  @if (cargando()) {
+    <div class="h-32 rounded-2xl bg-white border border-gray-200/70 animate-pulse"></div>
+    <div class="grid lg:grid-cols-2 gap-4">
+      @for (i of [1, 2]; track i) {
+        <div class="h-56 rounded-2xl bg-white border border-gray-200/70 animate-pulse"></div>
+      }
+    </div>
+  } @else if (activas().length === 0 && archivadas().length === 0) {
+    <!-- Sin deudas -->
+    <section class="rounded-2xl bg-white border border-gray-200/70 p-6 sm:p-8">
+      <div class="max-w-2xl">
+        <span class="inline-flex w-12 h-12 rounded-xl bg-hoja/10 text-hoja items-center justify-center">
+          <i class="pi pi-credit-card text-xl" aria-hidden="true"></i>
+        </span>
+        <h2 class="mt-4 font-display font-extrabold text-2xl text-tinta tracking-tight">Sabe cuánto debes y cuánto te falta</h2>
+        <p class="mt-2 text-gray-600 leading-relaxed">
+          Registra tu tarjeta o préstamo una vez. Cada pago baja el saldo y te avisamos por WhatsApp el día antes de pagar.
+        </p>
+
+        <div class="mt-6 grid sm:grid-cols-2 gap-3">
+          <div class="rounded-xl border border-gray-200 p-4">
+            <p class="font-semibold text-tinta">Solo pagos</p>
+            <p class="text-sm text-gray-600 mt-1">Las compras con la tarjeta solo suben la deuda. El pago de fin de mes es el gasto.</p>
+          </div>
+          <div class="rounded-xl border border-gray-200 p-4">
+            <p class="font-semibold text-tinta">Detallado</p>
+            <p class="text-sm text-gray-600 mt-1">Cada compra cuenta en su categoría (Comida, Ropa…). El pago solo baja la deuda.</p>
+          </div>
+        </div>
+
+        <p class="mt-6 text-sm text-gray-500">También puedes escribirle a Mia:</p>
+        <ul class="mt-2 space-y-1.5 text-sm">
+          <li class="inline-block rounded-lg bg-[#D9FDD3] px-3 py-1.5 text-[#111B21] mr-2">«tengo una TC Falabella con línea de 3000, debo 1200 y pago el 5»</li>
+          <li class="inline-block rounded-lg bg-[#D9FDD3] px-3 py-1.5 text-[#111B21]">«¿cuánto debo?»</li>
+        </ul>
+
+        <div class="mt-6">
+          <p-button label="Registrar mi primera deuda" icon="pi pi-plus" (onClick)="nuevaDeuda()" />
+        </div>
+      </div>
+    </section>
+  } @else {
+    <!-- Resumen -->
+    <section class="rounded-2xl bg-tinta text-white p-5 sm:p-6 grid sm:grid-cols-3 gap-5 sm:gap-6">
+      <div>
+        <p class="text-white/65 text-sm">Debes en total</p>
+        <p class="mt-1 font-display font-extrabold text-3xl sm:text-4xl tracking-tight tabular-nums">{{ monto(totalDebes()) }}</p>
+        <p class="text-white/55 text-sm mt-1">{{ activas().length }} {{ activas().length === 1 ? 'deuda activa' : 'deudas activas' }}</p>
+      </div>
+      <div class="sm:border-l sm:border-white/10 sm:pl-6">
+        <p class="text-white/65 text-sm">Pagaste este mes</p>
+        <p class="mt-1 text-2xl font-bold tabular-nums">{{ monto(pagadoMes()) }}</p>
+      </div>
+      <div class="sm:border-l sm:border-white/10 sm:pl-6">
+        <p class="text-white/65 text-sm">Próximo pago</p>
+        @if (proximoPago(); as p) {
+          <p class="mt-1 text-2xl font-bold">{{ cuandoPago(p) | titlecase }}</p>
+          <p class="text-white/55 text-sm mt-0.5 truncate">{{ p.nombre }} · {{ monto(p.saldo) }}</p>
+        } @else {
+          <p class="mt-1 text-white/55">Sin fechas de pago</p>
+        }
+      </div>
+    </section>
+
+    <!-- Tarjetas de deudas -->
+    <div class="grid lg:grid-cols-2 gap-4">
+      @for (d of activas(); track d.deudaId) {
+        <article class="rounded-2xl bg-white border border-gray-200/70 p-5 flex flex-col">
+          <header class="flex items-start gap-3">
+            <span class="w-10 h-10 shrink-0 rounded-xl bg-niebla text-tinta flex items-center justify-center">
+              <i class="pi {{ iconoTipo(d.tipo) }}" aria-hidden="true"></i>
+            </span>
+            <div class="flex-1 min-w-0">
+              <h2 class="font-semibold text-tinta text-lg leading-tight truncate">{{ d.nombre }}</h2>
+              <p class="text-sm text-gray-500 mt-0.5">
+                {{ etiquetaTipo(d.tipo) }} ·
+                <span [pTooltip]="d.modo === ModoDeuda.SoloPagos
+                    ? 'Las compras solo suben la deuda; el pago cuenta como gasto' + (d.categoriaNombre ? ' en ' + d.categoriaNombre : '')
+                    : 'Cada compra cuenta en su categoría; el pago solo baja la deuda'"
+                  tooltipPosition="bottom" class="underline decoration-dotted underline-offset-2 cursor-help">
+                  {{ d.modo === ModoDeuda.SoloPagos ? 'solo pagos' : 'detallado' }}
+                </span>
+              </p>
+            </div>
+            <button type="button" (click)="abrirMenu($event, menu, d)" aria-label="Más opciones"
+              class="w-9 h-9 -mr-2 -mt-1 rounded-lg text-gray-500 hover:bg-gray-100 flex items-center justify-center">
+              <i class="pi pi-ellipsis-v" aria-hidden="true"></i>
+            </button>
+          </header>
+
+          <div class="mt-5">
+            <p class="text-sm text-gray-500">{{ d.saldo < 0 ? 'A tu favor' : 'Debes' }}</p>
+            <p class="font-display font-extrabold text-3xl tracking-tight tabular-nums"
+              [class.text-tinta]="d.saldo > 0" [class.text-hoja]="d.saldo <= 0">
+              {{ monto(d.saldo < 0 ? -d.saldo : d.saldo) }}
+            </p>
+          </div>
+
+          <!-- Barra: uso de línea (tarjeta) o avance de pago -->
+          @if (d.limiteCredito || d.pagadoTotal > 0) {
+            <div class="mt-3">
+              <div class="h-2 rounded-full bg-gray-100 overflow-hidden" role="progressbar"
+                [attr.aria-valuenow]="porcentajeBarra(d) | number:'1.0-0'" aria-valuemin="0" aria-valuemax="100">
+                <div class="h-full rounded-full transition-all {{ colorBarra(d) }}" [style.width.%]="porcentajeBarra(d)"></div>
+              </div>
+              <p class="mt-1.5 text-sm text-gray-600 tabular-nums">
+                @if (d.limiteCredito) {
+                  {{ monto(d.saldo > 0 ? d.saldo : 0) }} usados de {{ monto(d.limiteCredito) }} ·
+                  <span class="font-semibold" [class.text-alerta]="(d.disponible ?? 0) < 0">
+                    disponible {{ monto((d.disponible ?? 0) > 0 ? d.disponible! : 0) }}
+                  </span>
+                } @else {
+                  Pagaste {{ monto(d.pagadoTotal) }} · {{ porcentajeBarra(d) | number:'1.0-0' }} %
+                }
+              </p>
+            </div>
+          }
+
+          <dl class="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
+            <div>
+              <dt class="text-gray-500">Próximo pago</dt>
+              <dd class="font-medium text-tinta">
+                @if (d.proximoPago && d.saldo > 0) {
+                  {{ cuandoPago(d) | titlecase }}
+                  @if (diasPara(d.proximoPago) <= 3) {
+                    <span class="ml-1 rounded px-1.5 py-0.5 text-xs bg-resaltador/60 text-tinta">pronto</span>
+                  }
+                } @else if (d.diaPago) {
+                  Día {{ d.diaPago }}
+                } @else {
+                  <button type="button" (click)="editar(d)" class="text-hoja underline underline-offset-2">Agregar fecha</button>
+                }
+              </dd>
+            </div>
+            <div>
+              <dt class="text-gray-500">Pagaste este mes</dt>
+              <dd class="font-medium text-tinta tabular-nums">{{ monto(d.pagadoMes) }}</dd>
+            </div>
+            @if (d.cargosMes > 0) {
+              <div>
+                <dt class="text-gray-500">Compras este mes</dt>
+                <dd class="font-medium text-tinta tabular-nums">{{ monto(d.cargosMes) }}</dd>
+              </div>
+            }
+            @if (d.mesesParaTerminar) {
+              <div>
+                <dt class="text-gray-500">A este ritmo</dt>
+                <dd class="font-medium text-tinta">terminas en {{ d.mesesParaTerminar }} {{ d.mesesParaTerminar === 1 ? 'mes' : 'meses' }}</dd>
+              </div>
+            }
+          </dl>
+
+          <div class="mt-5 pt-4 border-t border-gray-100 flex flex-wrap gap-2">
+            <p-button label="Registrar pago" icon="pi pi-check" size="small" (onClick)="abrirMovimiento(d, 'pago')" />
+            @if (d.tipo === TipoDeuda.Tarjeta) {
+              <p-button label="Compra" icon="pi pi-shopping-cart" size="small" severity="secondary" [outlined]="true"
+                (onClick)="abrirMovimiento(d, 'compra')" />
+            }
+            <p-button label="Movimientos" icon="pi pi-list" size="small" severity="secondary" [text]="true"
+              (onClick)="verMovimientos(d)" />
+          </div>
+        </article>
+      }
+    </div>
+
+    <!-- Archivadas -->
+    @if (archivadas().length > 0) {
+      <div>
+        <button type="button" (click)="verArchivadas.set(!verArchivadas())" [attr.aria-expanded]="verArchivadas()"
+          class="text-sm text-gray-600 hover:text-tinta inline-flex items-center gap-2">
+          <i class="pi text-xs" [class.pi-chevron-right]="!verArchivadas()" [class.pi-chevron-down]="verArchivadas()" aria-hidden="true"></i>
+          Archivadas ({{ archivadas().length }})
+        </button>
+        @if (verArchivadas()) {
+          <ul class="mt-3 rounded-2xl bg-white border border-gray-200/70 divide-y divide-gray-100">
+            @for (d of archivadas(); track d.deudaId) {
+              <li class="flex items-center gap-3 px-4 py-3">
+                <i class="pi {{ iconoTipo(d.tipo) }} text-gray-400" aria-hidden="true"></i>
+                <span class="flex-1 min-w-0 truncate text-gray-700">{{ d.nombre }}</span>
+                <span class="text-sm text-gray-500 tabular-nums">{{ monto(d.saldo) }}</span>
+                <button type="button" (click)="abrirMenu($event, menu, d)" aria-label="Opciones"
+                  class="w-8 h-8 rounded-lg text-gray-500 hover:bg-gray-100 flex items-center justify-center">
+                  <i class="pi pi-ellipsis-v" aria-hidden="true"></i>
+                </button>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    }
+
+    <p class="text-sm text-gray-500">
+      Por WhatsApp: «almuerzo 30 con la Falabella», «pagué 500 de la Falabella», «mi estado de cuenta dice 1280», «¿cuánto debo?».
+    </p>
+  }
+</div>
+
+<!-- Crear / editar deuda -->
+<p-dialog [header]="editando ? 'Editar deuda' : 'Nueva deuda'" [(visible)]="dialogoDeuda" [modal]="true"
+  [style]="{ width: '540px', maxWidth: '94vw' }" [draggable]="false" [resizable]="false">
+  <form (ngSubmit)="guardarDeuda()" class="space-y-5">
+    <div>
+      <span class="block text-sm font-medium text-gray-700 mb-2">¿Qué es?</span>
+      <div class="grid grid-cols-4 gap-2" role="radiogroup" aria-label="Tipo de deuda">
+        @for (t of tipos; track t.valor) {
+          <button type="button" role="radio" [attr.aria-checked]="form.tipo === t.valor" (click)="form.tipo = t.valor"
+            class="rounded-xl border px-2 py-2.5 text-sm flex flex-col items-center gap-1 transition-colors"
+            [class]="form.tipo === t.valor ? 'border-hoja bg-hoja/5 text-tinta font-semibold' : 'border-gray-200 text-gray-600 hover:border-gray-300'">
+            <i class="pi {{ t.icono }}" aria-hidden="true"></i>
+            {{ t.etiqueta }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <div>
+      <label for="deuda-nombre" class="block text-sm font-medium text-gray-700 mb-2">Nombre</label>
+      <input id="deuda-nombre" name="nombre" pInputText [(ngModel)]="form.nombre" class="w-full" maxlength="100"
+        [placeholder]="form.tipo === TipoDeuda.Tarjeta ? 'Ej. TC Falabella' : form.tipo === TipoDeuda.Prestamo ? 'Ej. Préstamo BCP' : 'Ej. Mi hermano'" />
+    </div>
+
+    <div class="grid grid-cols-2 gap-3">
+      <div>
+        <label for="deuda-saldo" class="block text-sm font-medium text-gray-700 mb-2">
+          {{ editando ? 'Saldo inicial' : '¿Cuánto debes hoy?' }}
+        </label>
+        <p-inputNumber inputId="deuda-saldo" name="saldoInicial" [(ngModel)]="form.saldoInicial" mode="decimal"
+          [minFractionDigits]="2" [maxFractionDigits]="2" [min]="0" [prefix]="cs + ' '" styleClass="w-full" inputStyleClass="w-full" />
+      </div>
+      @if (form.tipo === TipoDeuda.Tarjeta) {
+        <div>
+          <label for="deuda-linea" class="block text-sm font-medium text-gray-700 mb-2">Línea de crédito</label>
+          <p-inputNumber inputId="deuda-linea" name="limiteCredito" [(ngModel)]="form.limiteCredito" mode="decimal"
+            [minFractionDigits]="2" [maxFractionDigits]="2" [min]="0" [prefix]="cs + ' '" styleClass="w-full" inputStyleClass="w-full"
+            placeholder="Opcional" />
+        </div>
+      }
+    </div>
+    @if (editando) {
+      <p class="-mt-3 text-xs text-gray-500">Lo que debías cuando la registraste. Para corregir el saldo de hoy usa «Actualizar saldo».</p>
+    }
+
+    <div class="grid grid-cols-2 gap-3">
+      <div>
+        <label for="deuda-diapago" class="block text-sm font-medium text-gray-700 mb-2">Día de pago</label>
+        <p-inputNumber inputId="deuda-diapago" name="diaPago" [(ngModel)]="form.diaPago" [min]="1" [max]="31"
+          [useGrouping]="false" styleClass="w-full" inputStyleClass="w-full" placeholder="Ej. 5" />
+      </div>
+      @if (form.tipo === TipoDeuda.Tarjeta) {
+        <div>
+          <label for="deuda-diacorte" class="block text-sm font-medium text-gray-700 mb-2">Día de corte</label>
+          <p-inputNumber inputId="deuda-diacorte" name="diaCorte" [(ngModel)]="form.diaCorte" [min]="1" [max]="31"
+            [useGrouping]="false" styleClass="w-full" inputStyleClass="w-full" placeholder="Opcional" />
+        </div>
+      }
+    </div>
+
+    <fieldset>
+      <legend class="block text-sm font-medium text-gray-700 mb-2">¿Cómo cuenta en tus presupuestos?</legend>
+      <div class="space-y-2">
+        <label class="flex gap-3 rounded-xl border p-3 cursor-pointer transition-colors"
+          [class]="form.modo === ModoDeuda.SoloPagos ? 'border-hoja bg-hoja/5' : 'border-gray-200 hover:border-gray-300'">
+          <input type="radio" name="modo" [value]="ModoDeuda.SoloPagos" [(ngModel)]="form.modo" class="mt-1 accent-hoja" />
+          <span>
+            <span class="block font-semibold text-tinta">Solo pagos</span>
+            <span class="block text-sm text-gray-600">Lo que compras con ella solo sube la deuda. El pago de fin de mes es el gasto.</span>
+          </span>
+        </label>
+        <label class="flex gap-3 rounded-xl border p-3 cursor-pointer transition-colors"
+          [class]="form.modo === ModoDeuda.Detallado ? 'border-hoja bg-hoja/5' : 'border-gray-200 hover:border-gray-300'">
+          <input type="radio" name="modo" [value]="ModoDeuda.Detallado" [(ngModel)]="form.modo" class="mt-1 accent-hoja" />
+          <span>
+            <span class="block font-semibold text-tinta">Detallado</span>
+            <span class="block text-sm text-gray-600">Cada compra cuenta en su categoría (Comida, Ropa…). El pago solo baja la deuda.</span>
+          </span>
+        </label>
+      </div>
+    </fieldset>
+
+    @if (form.modo === ModoDeuda.SoloPagos) {
+      <div>
+        <label for="deuda-categoria" class="block text-sm font-medium text-gray-700 mb-2">Categoría del pago</label>
+        <p-select inputId="deuda-categoria" name="categoriaId" [options]="categorias()" [(ngModel)]="form.categoriaId"
+          optionLabel="nombreCategoria" optionValue="categoriaId" [filter]="true" [showClear]="true"
+          placeholder="Automática" styleClass="w-full" appendTo="body" />
+        @if (!form.categoriaId) {
+          <p class="mt-1.5 text-xs text-gray-500">Se usará {{ categoriaAutomatica }}. Los pagos cuentan en su presupuesto.</p>
+        }
+      </div>
+    } @else if (editando?.modo === ModoDeuda.SoloPagos) {
+      <p class="rounded-xl bg-resaltador/30 px-3 py-2.5 text-sm text-tinta">
+        Desde ahora el pago no contará como gasto. Si tienes un presupuesto para el pago de esta tarjeta
+        @if (editando?.categoriaNombre) { («{{ editando?.categoriaNombre }}») }, ya no lo necesitas: presupuesta las categorías.
+      </p>
+    }
+  </form>
+
+  <ng-template #footer>
+    <p-button label="Cancelar" [text]="true" severity="secondary" (onClick)="dialogoDeuda = false" />
+    <p-button [label]="editando ? 'Guardar' : 'Agregar deuda'" [loading]="guardando" [disabled]="!formValido" (onClick)="guardarDeuda()" />
+  </ng-template>
+</p-dialog>
+
+<!-- Pago / compra -->
+<p-dialog [header]="(accion === 'pago' ? 'Pago a ' : 'Compra con ') + (deudaSel?.nombre ?? '')" [(visible)]="dialogoMovimiento"
+  [modal]="true" [style]="{ width: '440px', maxWidth: '94vw' }" [draggable]="false" [resizable]="false">
+  @if (deudaSel; as d) {
+    <form (ngSubmit)="guardarMovimiento()" class="space-y-4">
+      <p class="rounded-xl bg-niebla px-3 py-2.5 text-sm text-gray-700">
+        @if (accion === 'pago') {
+          Debes {{ monto(d.saldo) }}.
+          {{ d.modo === ModoDeuda.SoloPagos
+            ? 'El pago contará como gasto en ' + (d.categoriaNombre ?? d.nombre) + '.'
+            : 'El pago no cuenta como gasto: tus compras ya se contaron.' }}
+        } @else {
+          {{ d.modo === ModoDeuda.Detallado
+            ? 'La compra contará como gasto en la categoría que elijas y subirá tu deuda.'
+            : 'Solo sube tu deuda; no afecta tus presupuestos hasta que pagues la tarjeta.' }}
+        }
+      </p>
+
+      <div>
+        <label for="mov-monto" class="block text-sm font-medium text-gray-700 mb-2">Monto</label>
+        <p-inputNumber inputId="mov-monto" name="monto" [(ngModel)]="movMonto" mode="decimal" [minFractionDigits]="2"
+          [maxFractionDigits]="2" [min]="0" [prefix]="cs + ' '" styleClass="w-full" inputStyleClass="w-full" [autofocus]="true" />
+        @if (accion === 'pago' && d.saldo > 0) {
+          <button type="button" (click)="movMonto = d.saldo" class="mt-1.5 text-xs text-hoja underline underline-offset-2">
+            Pagar todo ({{ monto(d.saldo) }})
+          </button>
+        }
+        @if (accion === 'compra' && d.disponible !== null && movMonto && movMonto > d.disponible) {
+          <p class="mt-1.5 text-xs text-alerta">Solo tienes {{ monto(d.disponible > 0 ? d.disponible : 0) }} disponibles.</p>
+        }
+      </div>
+
+      @if (accion === 'compra' && d.modo === ModoDeuda.Detallado) {
+        <div>
+          <label for="mov-categoria" class="block text-sm font-medium text-gray-700 mb-2">Categoría</label>
+          <p-select inputId="mov-categoria" name="categoria" [options]="categorias()" [(ngModel)]="movCategoria"
+            optionLabel="nombreCategoria" optionValue="nombreCategoria" [filter]="true" placeholder="Elige una"
+            styleClass="w-full" appendTo="body" />
+        </div>
+      }
+
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label for="mov-fecha" class="block text-sm font-medium text-gray-700 mb-2">Fecha</label>
+          <p-datepicker inputId="mov-fecha" name="fecha" [(ngModel)]="movFecha" dateFormat="dd/mm/yy" [showIcon]="true"
+            styleClass="w-full" appendTo="body" />
+        </div>
+        <div>
+          <label for="mov-desc" class="block text-sm font-medium text-gray-700 mb-2">Descripción</label>
+          <input id="mov-desc" name="descripcion" pInputText [(ngModel)]="movDescripcion" class="w-full" maxlength="200"
+            [placeholder]="accion === 'pago' ? 'Opcional' : 'Ej. Pañales'" />
+        </div>
+      </div>
+    </form>
+  }
+  <ng-template #footer>
+    <p-button label="Cancelar" [text]="true" severity="secondary" (onClick)="dialogoMovimiento = false" />
+    <p-button [label]="accion === 'pago' ? 'Registrar pago' : 'Anotar compra'" [loading]="guardando"
+      [disabled]="!movimientoValido" (onClick)="guardarMovimiento()" />
+  </ng-template>
+</p-dialog>
+
+<!-- Actualizar saldo -->
+<p-dialog [header]="'Actualizar saldo de ' + (deudaSel?.nombre ?? '')" [(visible)]="dialogoSaldo" [modal]="true"
+  [style]="{ width: '440px', maxWidth: '94vw' }" [draggable]="false" [resizable]="false">
+  @if (deudaSel; as d) {
+    <form (ngSubmit)="guardarSaldo()" class="space-y-4">
+      <p class="text-sm text-gray-600">
+        Hoy la app calcula que debes <strong class="text-tinta tabular-nums">{{ monto(d.saldo) }}</strong>.
+        Si tu estado de cuenta o el banco dice otra cosa, escribe el monto real.
+      </p>
+      <div>
+        <label for="saldo-nuevo" class="block text-sm font-medium text-gray-700 mb-2">¿Cuánto debes realmente?</label>
+        <p-inputNumber inputId="saldo-nuevo" name="nuevoSaldo" [(ngModel)]="nuevoSaldo" mode="decimal" [minFractionDigits]="2"
+          [maxFractionDigits]="2" [min]="0" [prefix]="cs + ' '" styleClass="w-full" inputStyleClass="w-full" [autofocus]="true" />
+        @if (diferenciaSaldo !== null && diferenciaSaldo !== 0) {
+          <p class="mt-1.5 text-sm tabular-nums" [class.text-alerta]="diferenciaSaldo > 0" [class.text-hoja]="diferenciaSaldo < 0">
+            {{ diferenciaSaldo > 0 ? 'Sube' : 'Baja' }} {{ monto(diferenciaSaldo > 0 ? diferenciaSaldo : -diferenciaSaldo) }}
+          </p>
+        }
+      </div>
+      @if (diferenciaSaldo !== null && diferenciaSaldo > 0) {
+        <label class="flex gap-3 items-start cursor-pointer">
+          <p-checkbox name="sonIntereses" [(ngModel)]="sonIntereses" [binary]="true" inputId="saldo-intereses" />
+          <span class="text-sm text-gray-700">
+            La diferencia son intereses o comisiones
+            @if (d.modo === ModoDeuda.Detallado) {
+              <span class="block text-gray-500">Se registrará como gasto en «Intereses y comisiones».</span>
+            }
+          </span>
+        </label>
+      }
+    </form>
+  }
+  <ng-template #footer>
+    <p-button label="Cancelar" [text]="true" severity="secondary" (onClick)="dialogoSaldo = false" />
+    <p-button label="Actualizar" [loading]="guardando" [disabled]="nuevoSaldo === null || diferenciaSaldo === 0" (onClick)="guardarSaldo()" />
+  </ng-template>
+</p-dialog>
+
+<!-- Movimientos -->
+<p-drawer [(visible)]="drawerMovimientos" position="right" [header]="deudaSel?.nombre ?? 'Movimientos'"
+  styleClass="!w-full sm:!w-[440px]">
+  @if (cargandoDetalle() && !detalle()) {
+    <div class="space-y-3">
+      @for (i of [1, 2, 3, 4]; track i) {
+        <div class="h-14 rounded-xl bg-gray-100 animate-pulse"></div>
+      }
+    </div>
+  } @else if (detalle(); as det) {
+    <div class="rounded-xl bg-niebla p-4">
+      <p class="text-sm text-gray-500">Debes</p>
+      <p class="font-display font-extrabold text-2xl text-tinta tabular-nums">{{ monto(det.deuda.saldo) }}</p>
+      <p class="text-xs text-gray-500 mt-1">
+        Empezó en {{ monto(det.deuda.saldoInicial) }} · pagado en total {{ monto(det.deuda.pagadoTotal) }}
+      </p>
+    </div>
+
+    <ul class="mt-4 divide-y divide-gray-100">
+      @for (m of det.movimientos; track m.movimientoDeudaId) {
+        <li class="py-3 flex items-start gap-3">
+          <span class="mt-0.5 w-8 h-8 shrink-0 rounded-lg flex items-center justify-center text-sm"
+            [class]="m.efecto < 0 ? 'bg-hoja/10 text-hoja' : 'bg-gray-100 text-gray-600'">
+            <i class="pi" aria-hidden="true"
+              [class.pi-check]="m.tipo === TipoMovimiento.Pago"
+              [class.pi-shopping-cart]="m.tipo === TipoMovimiento.Compra"
+              [class.pi-percentage]="m.tipo === TipoMovimiento.Interes"
+              [class.pi-sync]="m.tipo === TipoMovimiento.Ajuste"></i>
+          </span>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-medium text-tinta truncate">{{ m.descripcion || etiquetaMovimiento(m) }}</p>
+            <p class="text-xs text-gray-500">
+              {{ fechaCorta(m.fecha) }} · {{ etiquetaMovimiento(m) }}
+              @if (m.categoriaNombre) { · gasto en {{ m.categoriaNombre }} }
+            </p>
+          </div>
+          <span class="text-sm font-semibold tabular-nums whitespace-nowrap" [class.text-hoja]="m.efecto < 0" [class.text-tinta]="m.efecto >= 0">
+            {{ m.efecto < 0 ? '−' : '+' }}{{ monto(m.efecto < 0 ? -m.efecto : m.efecto) }}
+          </span>
+          <button type="button" (click)="eliminarMovimiento(m)" aria-label="Quitar movimiento"
+            class="w-7 h-7 -mr-1 rounded-lg text-gray-400 hover:text-alerta hover:bg-alerta-suave flex items-center justify-center">
+            <i class="pi pi-times text-xs" aria-hidden="true"></i>
+          </button>
+        </li>
+      } @empty {
+        <li class="py-8 text-center text-sm text-gray-500">Aún no hay movimientos. Registra un pago o una compra.</li>
+      }
+    </ul>
+  }
+</p-drawer>

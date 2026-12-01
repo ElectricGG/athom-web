@@ -53,6 +53,7 @@ export class DashboardLayoutComponent {
         { ruta: '/dashboard/gastos', etiqueta: 'Gastos', icono: 'pi-arrow-down' },
         { ruta: '/dashboard/ingresos', etiqueta: 'Ingresos', icono: 'pi-arrow-up' },
         { ruta: '/dashboard/presupuestos', etiqueta: 'Presupuestos', icono: 'pi-calculator' },
+        { ruta: '/dashboard/deudas', etiqueta: 'Deudas', icono: 'pi-credit-card' },
         { ruta: '/dashboard/categorias', etiqueta: 'Categorías', icono: 'pi-tags' },
       ]
     },

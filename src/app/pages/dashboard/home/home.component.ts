@@ -13,6 +13,8 @@ import { MetaAhorroService } from '../../../services/meta-ahorro.service';
 import { PerfilService } from '../../../services/perfil.service';
 import { SuscripcionService } from '../../../services/suscripcion.service';
 import { CurrencyService } from '../../../services/currency.service';
+import { DeudaService } from '../../../services/deuda.service';
+import { Deuda } from '../../../models/deuda.model';
 import { ExpenseDonutChartComponent } from './components/expense-donut-chart/expense-donut-chart.component';
 import { IncomeExpenseTrendComponent } from './components/income-expense-trend/income-expense-trend.component';
 
@@ -33,6 +35,7 @@ export class DashboardHomeComponent implements OnInit {
   private perfilService = inject(PerfilService);
   private suscripcionService = inject(SuscripcionService);
   private currencyService = inject(CurrencyService);
+  private deudaService = inject(DeudaService);
   private authService = inject(AuthService);
   private route = inject(ActivatedRoute);
 
@@ -47,6 +50,7 @@ export class DashboardHomeComponent implements OnInit {
   expenseDistribution: ExpenseDistribution[] = [];
   balanceSummary: BalanceSummary | null = null;
   savingGoals: ResumenMetaAhorro[] = [];
+  deudas: Deuda[] = [];
   isLoadingTransactions = false;
   isLoadingDistribution = false;
   isLoadingBalance = false;
@@ -77,6 +81,21 @@ export class DashboardHomeComponent implements OnInit {
     this.loadRecentTransactions();
     this.loadExpenseDistribution();
     this.loadSavingGoals();
+    this.deudaService.listar().subscribe({ next: d => this.deudas = d, error: () => this.deudas = [] });
+  }
+
+  get totalDeudas(): number {
+    return this.deudas.reduce((t, d) => t + Math.max(d.saldo, 0), 0);
+  }
+
+  /** Deuda con saldo cuyo pago es el más cercano. */
+  get proximaDeuda(): Deuda | null {
+    return this.deudas.filter(d => d.proximoPago && d.saldo > 0)
+      .sort((a, b) => a.proximoPago!.localeCompare(b.proximoPago!))[0] ?? null;
+  }
+
+  fechaPago(fecha: string): string {
+    return new Date(fecha.substring(0, 10) + 'T12:00:00').toLocaleDateString('es', { day: 'numeric', month: 'short' });
   }
 
   obtenerPremium(): void {
