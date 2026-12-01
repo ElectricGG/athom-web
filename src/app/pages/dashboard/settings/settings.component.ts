@@ -13,6 +13,7 @@ import { PerfilService } from '../../../services/perfil.service';
 import { AuthService } from '../../../services/auth.service';
 import { PreferenciaNotificacionService } from '../../../services/preferencia-notificacion.service';
 import { EmailIntegrationService } from '../../../services/email-integration.service';
+import { environment } from '../../../../environments/environment';
 import { MiembroFamiliarService } from '../../../services/miembro-familiar.service';
 import { SuscripcionService } from '../../../services/suscripcion.service';
 import { CurrencyService } from '../../../services/currency.service';
@@ -95,6 +96,8 @@ export class SettingsComponent implements OnInit {
     return 0;
   }
 
+  readonly integracionEmail = environment.features.integracionEmail;
+
   notifications: NotificationItem[] = [
     {
       key: 'whatsapp',
@@ -129,7 +132,9 @@ export class SettingsComponent implements OnInit {
   ngOnInit(): void {
     this.loadPerfil();
     this.loadNotificationPreferences();
-    this.loadEmailIntegrationStatus();
+    if (this.integracionEmail) {
+      this.loadEmailIntegrationStatus();
+    }
     this.loadMiembrosFamiliares();
   }
 

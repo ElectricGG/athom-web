@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { environment } from '../../../environments/environment';
 
 interface Burbuja {
   de: 'yo' | 'mia';
@@ -11,6 +12,8 @@ interface Funcion {
   titulo: string;
   texto: string;
   nota?: string;
+  /** Solo se muestra si la integración de correo está habilitada. */
+  soloConEmail?: boolean;
   chat: Burbuja[];
 }
 
@@ -20,7 +23,7 @@ interface Funcion {
   templateUrl: './funciones.component.html'
 })
 export class FuncionesComponent {
-  readonly funciones: Funcion[] = [
+  private readonly todas: Funcion[] = [
     {
       titulo: 'Como te salga: texto, audio o foto.',
       texto: 'Mia entiende «taxi 12», «me pagaron 1500» o un audio contándole tu almuerzo. Si le mandas la foto de la boleta, lee el total por ti.',
@@ -61,6 +64,7 @@ export class FuncionesComponent {
       ],
     },
     {
+      soloConEmail: true,
       titulo: 'Conecta tu correo y anota menos.',
       texto: 'Si vinculas Gmail u Outlook, Mia revisa solo las notificaciones de consumo de tu banco y registra esos gastos sin que se lo pidas.',
       chat: [
@@ -69,4 +73,6 @@ export class FuncionesComponent {
       ],
     },
   ];
+
+  readonly funciones = this.todas.filter(f => !f.soloConEmail || environment.features.integracionEmail);
 }
