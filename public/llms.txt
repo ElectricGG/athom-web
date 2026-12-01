@@ -10,10 +10,10 @@ https://miabot.app
 - Registro de gastos e ingresos por WhatsApp (texto, audio, fotos)
 - Categorización automática con inteligencia artificial
 - Presupuestos mensuales
+- Control de tarjetas de crédito y deudas (saldo, crédito disponible y aviso de pago)
 - Recordatorios de pagos
 - Reportes financieros y gráficos interactivos
 - Metas de ahorro
-- Vinculación con email (Outlook/Gmail) para detectar consumos automáticamente
 - Dashboard web con exportación a Excel
 - Miembros familiares compartidos
 
