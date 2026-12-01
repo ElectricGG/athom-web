@@ -42,6 +42,17 @@ export class FuncionesComponent {
       ],
     },
     {
+      titulo: 'Tus tarjetas y deudas, bajo control.',
+      texto: 'Registra tu tarjeta de crédito, un préstamo o lo que le debes a alguien. Mia lleva cuánto debes, cuánto crédito te queda y te avisa un día antes de la fecha de pago.',
+      nota: 'Tú eliges si las compras con tarjeta cuentan en tu presupuesto o solo el pago de fin de mes.',
+      chat: [
+        { de: 'yo', texto: 'pañales 100 con la Falabella' },
+        { de: 'mia', texto: 'Anotado: S/ 100.00 en Bebés con TC Falabella. Debes S/ 200.00 y te quedan S/ 100.00 de línea.' },
+        { de: 'yo', texto: 'pagué 200 de la Falabella' },
+        { de: 'mia', texto: 'Pago registrado. TC Falabella quedó en S/ 0.00. ¡Al día!' },
+      ],
+    },
+    {
       titulo: 'Pregúntale cuánto llevas.',
       texto: '«¿Cuánto gasté en comida este mes?», «resumen de la semana». Mia te responde con el número exacto, en el mismo chat.',
       chat: [

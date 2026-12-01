@@ -20,6 +20,10 @@ export class FaqComponent {
       answer: 'Sí, puedes registrar gastos de tres formas: escribiendo un mensaje de texto, enviando un audio describiendo tu gasto, o enviando una foto de tu ticket o recibo. Nuestra IA procesa todo automáticamente.'
     },
     {
+      question: '¿Puedo llevar mis tarjetas de crédito y deudas?',
+      answer: 'Sí. Registra tu tarjeta, préstamo o deuda con una persona y Mia lleva cuánto debes, el crédito disponible y la fecha de pago, y te avisa por WhatsApp antes de que venza. Puedes elegir que cada compra con tarjeta cuente en tu presupuesto, o solo el pago de fin de mes. Si tu estado de cuenta trae intereses, díselo y Mia actualiza el saldo.'
+    },
+    {
       question: '¿Es seguro?',
       answer: 'Absolutamente. Utilizamos encriptación de extremo a extremo y seguimos las mejores prácticas de seguridad. Tus datos financieros están protegidos y nunca los compartimos con terceros.'
     },
