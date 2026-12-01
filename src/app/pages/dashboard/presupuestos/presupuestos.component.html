@@ -243,7 +243,7 @@
                 {{ cs }} {{ (resumen()?.totalGastado ?? 0) | number:'1.2-2' }}
               </dd>
               <dd class="mt-1 text-[13px]" [class]="(resumen()?.porcentajeUtilizado ?? 0) >= 80 ? 'text-alerta' : 'text-gray-500'">
-                {{ resumen()?.porcentajeUtilizado ?? 0 }} % del presupuesto
+                {{ (resumen()?.porcentajeUtilizado ?? 0) | number:'1.0-1' }} % del presupuesto
               </dd>
             </div>
             <div>
@@ -281,7 +281,7 @@
         <div class="flex items-center justify-between mb-3">
           <h3 class="font-display font-bold text-lg text-gray-900">Progreso general</h3>
           <span class="text-sm font-medium" [class]="(resumen()?.porcentajeUtilizado ?? 0) >= 100 ? 'text-red-600' : 'text-gray-600'">
-            {{ resumen()?.porcentajeUtilizado ?? 0 }}%
+            {{ (resumen()?.porcentajeUtilizado ?? 0) | number:'1.0-1' }} %
           </span>
         </div>
         <div class="h-4 bg-gray-100 rounded-full overflow-hidden">
