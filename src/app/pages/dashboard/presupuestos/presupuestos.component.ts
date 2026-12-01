@@ -11,6 +11,7 @@ import { ToastModule } from 'primeng/toast';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { ProgressBarModule } from 'primeng/progressbar';
 import { TooltipModule } from 'primeng/tooltip';
+import { PopoverModule } from 'primeng/popover';
 import { MessageService, ConfirmationService } from 'primeng/api';
 import { PresupuestoService } from '../../../services/presupuesto.service';
 import { IngresoService } from '../../../services/ingreso.service';
@@ -35,6 +36,7 @@ interface MesOption {
   standalone: true,
   imports: [
     RouterLink,
+    PopoverModule,
     CommonModule,
     FormsModule,
     ReactiveFormsModule,
