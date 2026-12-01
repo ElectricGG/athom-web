@@ -173,53 +173,108 @@
 
     @if (isLoadingDetalle()) {
       <!-- Loading State -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        @for (i of [1, 2, 3, 4]; track i) {
-          <div class="bg-white rounded-2xl p-5 border border-gray-200/70 animate-pulse">
-            <div class="h-4 bg-gray-200 rounded w-24 mb-2"></div>
-            <div class="h-8 bg-gray-200 rounded w-32"></div>
-          </div>
-        }
+      <div class="rounded-2xl border border-gray-200/70 bg-white p-6 animate-pulse grid gap-6 lg:grid-cols-[1.1fr_2fr]">
+        <div>
+          <div class="h-4 w-36 rounded bg-gray-100"></div>
+          <div class="mt-3 h-10 w-44 rounded bg-gray-100"></div>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+          @for (i of [1, 2, 3, 4]; track i) {
+            <div><div class="h-3.5 w-20 rounded bg-gray-100"></div><div class="mt-3 h-7 w-24 rounded bg-gray-100"></div></div>
+          }
+        </div>
       </div>
     } @else {
-      <!-- Summary Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-tinta rounded-2xl p-5 text-white">
-          <p class="text-white/70 text-sm font-medium mb-1">Total presupuestado</p>
-          <p class="text-2xl font-bold">{{ cs }} {{ (resumen()?.totalPresupuestado ?? 0) | number:'1.2-2' }}</p>
-          <p class="text-white/70 text-sm mt-2">
-            {{ resumen()?.categoriasConPresupuesto ?? 0 }} categorías
-          </p>
-        </div>
+      <!-- Resumen del mes: ingresos y cómo se reparten -->
+      <section class="rounded-2xl border border-gray-200/70 bg-white overflow-hidden" aria-label="Resumen del mes">
+        <div class="grid lg:grid-cols-[1.1fr_2fr]">
+          <!-- Ingresos del mes -->
+          <div class="p-6 bg-tinta text-white flex flex-col">
+            <p class="text-white/70">Ingresos de {{ nombreMes(presupuestoSeleccionado()!.mes) }}</p>
+            <p class="mt-2 font-display font-extrabold tracking-tight text-4xl tabular-nums">
+              {{ cs }} {{ totalIngresosMes() | number:'1.2-2' }}
+            </p>
 
-        <div class="bg-white rounded-2xl p-5 border border-gray-200/70">
-          <p class="text-gray-500 text-sm font-medium mb-1">Total gastado</p>
-          <p class="text-2xl font-bold text-gray-900">{{ cs }} {{ (resumen()?.totalGastado ?? 0) | number:'1.2-2' }}</p>
-          <p class="text-sm mt-2" [class]="(resumen()?.porcentajeUtilizado ?? 0) >= 80 ? 'text-red-500' : 'text-gray-500'">
-            {{ resumen()?.porcentajeUtilizado ?? 0 }}% utilizado
-          </p>
-        </div>
-
-        <div class="bg-white rounded-2xl p-5 border border-gray-200/70">
-          <p class="text-gray-500 text-sm font-medium mb-1">Disponible</p>
-          <p class="text-2xl font-bold" [class]="(resumen()?.disponible ?? 0) >= 0 ? 'text-emerald-600' : 'text-red-600'">
-            {{ cs }} {{ (resumen()?.disponible ?? 0) | number:'1.2-2' }}
-          </p>
-          <p class="text-gray-500 text-sm mt-2">
-            @if ((resumen()?.disponible ?? 0) >= 0) {
-              Aún puedes gastar
+            @if (ingresosMes().length === 0) {
+              <p class="mt-4 text-sm text-white/70 leading-relaxed">
+                Aún no registras ingresos de este mes.
+                <a routerLink="/dashboard/ingresos" class="text-green-300 underline underline-offset-2 hover:text-white">Registrar ingreso</a>
+              </p>
             } @else {
-              Te has excedido
+              <ul class="mt-5 divide-y divide-white/10 border-t border-white/10 text-sm">
+                @for (ingreso of ingresosMes().slice(0, 3); track ingreso.ingresoId) {
+                  <li class="flex items-baseline justify-between gap-3 py-2.5">
+                    <span class="min-w-0 truncate">
+                      {{ ingreso.descripcion }}
+                      <span class="text-white/50"> · {{ ingreso.fechaRegistro | date:'d MMM' }}</span>
+                    </span>
+                    <span class="font-semibold tabular-nums whitespace-nowrap">{{ cs }} {{ ingreso.monto | number:'1.2-2' }}</span>
+                  </li>
+                }
+              </ul>
+              @if (ingresosMes().length > 3) {
+                <a routerLink="/dashboard/ingresos" class="mt-2 text-sm text-green-300 underline underline-offset-2 hover:text-white self-start">
+                  Ver los {{ ingresosMes().length }} ingresos
+                </a>
+              }
             }
-          </p>
-        </div>
+          </div>
 
-        <div class="bg-white rounded-2xl p-5 border border-gray-200/70">
-          <p class="text-gray-500 text-sm font-medium mb-1">Sin presupuesto</p>
-          <p class="text-2xl font-bold text-gray-900">{{ resumen()?.categoriasSinPresupuesto ?? 0 }}</p>
-          <p class="text-gray-500 text-sm mt-2">categorías</p>
+          <!-- Reparto -->
+          <dl class="grid grid-cols-2 lg:grid-cols-4 content-start [&>div]:p-5 sm:[&>div]:p-6 [&>div]:border-gray-100
+                     [&>div:nth-child(odd)]:border-r lg:[&>div]:border-r lg:[&>div:last-child]:border-r-0
+                     [&>div:nth-child(-n+2)]:border-b lg:[&>div:nth-child(-n+2)]:border-b-0">
+            <div>
+              <dt class="text-sm text-gray-500">Presupuestado</dt>
+              <dd class="mt-1.5 font-display font-bold text-2xl tabular-nums text-gray-900">
+                {{ cs }} {{ (resumen()?.totalPresupuestado ?? 0) | number:'1.2-2' }}
+              </dd>
+              <dd class="mt-1 text-[13px] text-gray-500">
+                @if (totalIngresosMes() > 0) {
+                  {{ porcentajePresupuestadoDeIngresos() }} % de tus ingresos
+                } @else {
+                  {{ resumen()?.categoriasConPresupuesto ?? 0 }} categorías
+                }
+              </dd>
+            </div>
+            <div>
+              <dt class="text-sm text-gray-500">Gastado</dt>
+              <dd class="mt-1.5 font-display font-bold text-2xl tabular-nums text-gray-900">
+                {{ cs }} {{ (resumen()?.totalGastado ?? 0) | number:'1.2-2' }}
+              </dd>
+              <dd class="mt-1 text-[13px]" [class]="(resumen()?.porcentajeUtilizado ?? 0) >= 80 ? 'text-alerta' : 'text-gray-500'">
+                {{ resumen()?.porcentajeUtilizado ?? 0 }} % del presupuesto
+              </dd>
+            </div>
+            <div>
+              <dt class="text-sm text-gray-500">Disponible</dt>
+              <dd class="mt-1.5 font-display font-bold text-2xl tabular-nums"
+                  [class]="(resumen()?.disponible ?? 0) >= 0 ? 'text-green-700' : 'text-alerta'">
+                {{ cs }} {{ (resumen()?.disponible ?? 0) | number:'1.2-2' }}
+              </dd>
+              <dd class="mt-1 text-[13px] text-gray-500">
+                {{ (resumen()?.disponible ?? 0) >= 0 ? 'Aún puedes gastar' : 'Te has excedido' }}
+              </dd>
+            </div>
+            <div>
+              <dt class="text-sm text-gray-500">Sin asignar</dt>
+              <dd class="mt-1.5 font-display font-bold text-2xl tabular-nums"
+                  [class]="sinAsignar() >= 0 ? 'text-gray-900' : 'text-alerta'">
+                {{ sinAsignar() < 0 ? '−' : '' }}{{ cs }} {{ (sinAsignar() < 0 ? -sinAsignar() : sinAsignar()) | number:'1.2-2' }}
+              </dd>
+              <dd class="mt-1 text-[13px]" [class]="sinAsignar() >= 0 ? 'text-gray-500' : 'text-alerta'">
+                @if (totalIngresosMes() === 0) {
+                  Registra tus ingresos
+                } @else if (sinAsignar() >= 0) {
+                  Ingresos fuera del presupuesto
+                } @else {
+                  Presupuestaste más de lo que ingresó
+                }
+              </dd>
+            </div>
+          </dl>
         </div>
-      </div>
+      </section>
 
       <!-- Progress Overview -->
       <div class="bg-white rounded-2xl p-5 border border-gray-200/70">
@@ -244,8 +299,11 @@
 
       <!-- Categories List -->
       <div class="space-y-4">
-        <div class="flex items-center justify-between">
-          <h3 class="text-lg font-semibold text-gray-900">Desglose por categoría</h3>
+        <div class="flex items-baseline justify-between gap-4">
+          <h3 class="font-display font-bold text-lg text-gray-900">Desglose por categoría</h3>
+          @if ((resumen()?.categoriasSinPresupuesto ?? 0) > 0) {
+            <p class="text-sm text-gray-500">{{ resumen()?.categoriasSinPresupuesto }} categorías sin presupuesto</p>
+          }
         </div>
 
         @if (categorias().length === 0) {

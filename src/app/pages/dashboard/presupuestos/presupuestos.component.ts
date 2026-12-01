@@ -1,5 +1,6 @@
 import { Component, inject, OnInit, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { FormsModule, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { SelectModule } from 'primeng/select';
@@ -12,6 +13,8 @@ import { ProgressBarModule } from 'primeng/progressbar';
 import { TooltipModule } from 'primeng/tooltip';
 import { MessageService, ConfirmationService } from 'primeng/api';
 import { PresupuestoService } from '../../../services/presupuesto.service';
+import { IngresoService } from '../../../services/ingreso.service';
+import { Ingreso } from '../../../models/ingreso.model';
 import { PerfilService } from '../../../services/perfil.service';
 import { CurrencyService } from '../../../services/currency.service';
 import {
@@ -31,6 +34,7 @@ interface MesOption {
   selector: 'app-presupuestos',
   standalone: true,
   imports: [
+    RouterLink,
     CommonModule,
     FormsModule,
     ReactiveFormsModule,
@@ -52,6 +56,7 @@ export class PresupuestosComponent implements OnInit {
 
   private readonly fb = inject(FormBuilder);
   private readonly presupuestoService = inject(PresupuestoService);
+  private readonly ingresoService = inject(IngresoService);
   private readonly messageService = inject(MessageService);
   private readonly confirmationService = inject(ConfirmationService);
   private readonly perfilService = inject(PerfilService);
@@ -68,6 +73,16 @@ export class PresupuestosComponent implements OnInit {
   categorias = signal<PresupuestoCategoria[]>([]);
   resumen = signal<ResumenPresupuesto | null>(null);
   categoriasDisponibles = signal<CategoriaDisponible[]>([]);
+
+  // Ingresos registrados en el mes del presupuesto
+  ingresosMes = signal<Ingreso[]>([]);
+  totalIngresosMes = computed(() => this.ingresosMes().reduce((t, i) => t + i.monto, 0));
+  /** Ingresos que aún no tienen destino en el presupuesto (negativo si se presupuestó de más). */
+  sinAsignar = computed(() => this.totalIngresosMes() - (this.resumen()?.totalPresupuestado ?? 0));
+  porcentajePresupuestadoDeIngresos = computed(() => {
+    const ingresos = this.totalIngresosMes();
+    return ingresos > 0 ? Math.round(((this.resumen()?.totalPresupuestado ?? 0) / ingresos) * 100) : 0;
+  });
 
   // Estado de carga
   isLoading = signal(false);
@@ -183,16 +198,22 @@ export class PresupuestosComponent implements OnInit {
     this.presupuestoSeleccionado.set(null);
     this.categorias.set([]);
     this.resumen.set(null);
+    this.ingresosMes.set([]);
   }
 
   cargarDetallePresupuesto(presupuestoId: number): void {
     this.isLoadingDetalle.set(true);
+    const seleccionado = this.presupuestoSeleccionado();
 
     Promise.all([
+      seleccionado
+        ? this.ingresoService.getIngresos(seleccionado.mes, seleccionado.anio).toPromise()
+        : Promise.resolve([] as Ingreso[]),
       this.presupuestoService.getCategoriasPresupuesto(presupuestoId).toPromise(),
       this.presupuestoService.getResumen(presupuestoId).toPromise(),
       this.presupuestoService.getCategoriasDisponibles(presupuestoId).toPromise()
-    ]).then(([categorias, resumen, disponibles]) => {
+    ]).then(([ingresos, categorias, resumen, disponibles]) => {
+      this.ingresosMes.set(ingresos || []);
       this.categorias.set(categorias || []);
       this.resumen.set(resumen || null);
       this.categoriasDisponibles.set(disponibles || []);
@@ -575,6 +596,10 @@ export class PresupuestosComponent implements OnInit {
     const gastado = presupuesto.totalGastado ?? 0;
     if (total <= 0) return 0;
     return Math.round((gastado / total) * 100);
+  }
+
+  nombreMes(mes: number): string {
+    return this.mesesOptions.find(m => m.value === mes)?.label.toLowerCase() ?? '';
   }
 
   formatearMesAnio(mes: number, anio: number): string {
