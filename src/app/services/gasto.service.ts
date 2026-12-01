@@ -1,6 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import { Pagina } from '../models/pagina.model';
 import {
   Gasto,
   CrearGastoRequest,
@@ -28,6 +29,16 @@ export class GastoService {
     if (anio) params = params.set('anio', anio.toString());
 
     return this.http.get<Gasto[]>(this.apiUrl, { params });
+  }
+
+  /**
+   * Lista paginada de todos los gastos (más recientes primero).
+   */
+  getGastosPaginado(pagina: number, tamano: number, buscar?: string, categoriaId?: number | null): Observable<Pagina<Gasto>> {
+    let params = new HttpParams().set('pagina', pagina).set('tamano', tamano);
+    if (buscar?.trim()) params = params.set('buscar', buscar.trim());
+    if (categoriaId) params = params.set('categoriaId', categoriaId);
+    return this.http.get<Pagina<Gasto>>(`${this.apiUrl}/paginado`, { params });
   }
 
   /**

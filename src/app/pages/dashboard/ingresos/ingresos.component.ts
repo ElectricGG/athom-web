@@ -17,17 +17,13 @@ import { ReporteService } from '../../../services/reporte.service';
 import { PerfilService } from '../../../services/perfil.service';
 import { CurrencyService } from '../../../services/currency.service';
 import { TooltipModule } from 'primeng/tooltip';
+import { PaginatorModule, PaginatorState } from 'primeng/paginator';
+import { Subject, debounceTime, distinctUntilChanged } from 'rxjs';
 import {
   Ingreso,
   CategoriaIngreso,
   ResumenIngresos
 } from '../../../models/ingreso.model';
-
-interface MesOption {
-  label: string;
-  mes: number;
-  anio: number;
-}
 
 @Component({
   selector: 'app-ingresos',
@@ -46,7 +42,8 @@ interface MesOption {
     ConfirmDialogModule,
     IconFieldModule,
     InputIconModule,
-    TooltipModule
+    TooltipModule,
+    PaginatorModule
   ],
   providers: [MessageService, ConfirmationService],
   templateUrl: './ingresos.component.html'
@@ -81,10 +78,14 @@ export class IngresosComponent implements OnInit {
   // Filtros
   searchTerm = '';
   selectedCategoriaId: number | null = null;
-  selectedMes: MesOption | null = null;
 
-  // Opciones de filtro
-  mesesOptions: MesOption[] = [];
+  // Paginación (en el servidor)
+  pagina = 1;
+  readonly tamano = 10;
+  total = 0;
+  isLoadingLista = false;
+  private readonly busqueda$ = new Subject<string>();
+
   today = new Date();
 
   // Formulario
@@ -96,25 +97,6 @@ export class IngresosComponent implements OnInit {
     fechaRegistro: [new Date()]
   });
 
-  // Getters para filtros
-  get ingresosFiltrados(): Ingreso[] {
-    let resultado = this.ingresos;
-
-    if (this.searchTerm.trim()) {
-      const term = this.searchTerm.toLowerCase();
-      resultado = resultado.filter(i =>
-        i.descripcion.toLowerCase().includes(term) ||
-        i.categoriaNombre.toLowerCase().includes(term)
-      );
-    }
-
-    if (this.selectedCategoriaId) {
-      resultado = resultado.filter(i => i.categoriaId === this.selectedCategoriaId);
-    }
-
-    return resultado;
-  }
-
   ngOnInit(): void {
     this.perfilService.getPerfil().subscribe(perfil => {
       const config = this.currencyService.getConfig(perfil.codigoPais);
@@ -123,39 +105,21 @@ export class IngresosComponent implements OnInit {
       this.currencyLocale = config.locale;
     });
 
-    this.inicializarMeses();
+    this.busqueda$.pipe(debounceTime(300), distinctUntilChanged()).subscribe(() => {
+      this.pagina = 1;
+      this.cargarLista();
+    });
+
     this.cargarDatos();
   }
 
-  private inicializarMeses(): void {
-    const now = new Date();
-    for (let i = 0; i < 6; i++) {
-      const fecha = new Date(now.getFullYear(), now.getMonth() - i, 1);
-      this.mesesOptions.push({
-        label: this.formatearMes(fecha),
-        mes: fecha.getMonth() + 1,
-        anio: fecha.getFullYear()
-      });
-    }
-    this.selectedMes = this.mesesOptions[0];
-  }
-
-  private formatearMes(fecha: Date): string {
-    return fecha.toLocaleDateString('es', { month: 'long', year: 'numeric' });
-  }
-
+  /** Recarga tarjetas de resumen, categorías y la página actual de la lista. */
   cargarDatos(): void {
     this.isLoading = true;
-    const mes = this.selectedMes?.mes;
-    const anio = this.selectedMes?.anio;
-
-    // Cargar ingresos, categorías y resumen en paralelo
     Promise.all([
-      this.ingresoService.getIngresos(mes, anio).toPromise(),
       this.ingresoService.getCategorias().toPromise(),
       this.ingresoService.getResumen().toPromise()
-    ]).then(([ingresos, categorias, resumen]) => {
-      this.ingresos = ingresos || [];
+    ]).then(([categorias, resumen]) => {
       this.categorias = categorias || [];
       this.resumen = resumen || null;
       this.isLoading = false;
@@ -167,10 +131,58 @@ export class IngresosComponent implements OnInit {
       });
       this.isLoading = false;
     });
+    this.cargarLista();
   }
 
-  onMesChange(): void {
-    this.cargarDatos();
+  cargarLista(): void {
+    this.isLoadingLista = true;
+    this.ingresoService.getIngresosPaginado(this.pagina, this.tamano, this.searchTerm, this.selectedCategoriaId).subscribe({
+      next: (res) => {
+        // Si se borró el último elemento de la última página, ir a la anterior.
+        if (res.items.length === 0 && res.total > 0 && this.pagina > 1) {
+          this.pagina = Math.ceil(res.total / this.tamano);
+          this.cargarLista();
+          return;
+        }
+        this.ingresos = res.items;
+        this.total = res.total;
+        this.isLoadingLista = false;
+      },
+      error: () => {
+        this.messageService.add({
+          severity: 'error',
+          summary: 'Error',
+          detail: 'No se pudieron cargar los ingresos'
+        });
+        this.isLoadingLista = false;
+      }
+    });
+  }
+
+  onPageChange(event: PaginatorState): void {
+    this.pagina = (event.page ?? 0) + 1;
+    this.cargarLista();
+  }
+
+  onBuscar(termino: string): void {
+    this.busqueda$.next(termino.trim());
+  }
+
+  onFiltroChange(): void {
+    this.pagina = 1;
+    this.cargarLista();
+  }
+
+  get hayFiltros(): boolean {
+    return !!this.searchTerm.trim() || !!this.selectedCategoriaId;
+  }
+
+  get desde(): number {
+    return this.total === 0 ? 0 : (this.pagina - 1) * this.tamano + 1;
+  }
+
+  get hasta(): number {
+    return Math.min(this.pagina * this.tamano, this.total);
   }
 
   abrirDialogoNuevo(): void {
@@ -309,6 +321,9 @@ export class IngresosComponent implements OnInit {
   limpiarFiltros(): void {
     this.searchTerm = '';
     this.selectedCategoriaId = null;
+    this.busqueda$.next('');
+    this.pagina = 1;
+    this.cargarLista();
   }
 
   abrirExportDialog(): void {

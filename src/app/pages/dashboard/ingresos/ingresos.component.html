@@ -77,27 +77,21 @@
             placeholder="Buscar ingresos..."
             class="w-full"
             [(ngModel)]="searchTerm"
+            (ngModelChange)="onBuscar($event)"
           />
         </p-iconfield>
       </div>
       <p-select
         [options]="categorias"
         [(ngModel)]="selectedCategoriaId"
+        (onChange)="onFiltroChange()"
         optionLabel="nombreCategoria"
         optionValue="categoriaId"
         placeholder="Categoría"
         [showClear]="true"
         styleClass="w-full sm:w-48"
       />
-      <p-select
-        [options]="mesesOptions"
-        [(ngModel)]="selectedMes"
-        optionLabel="label"
-        placeholder="Mes"
-        (onChange)="onMesChange()"
-        styleClass="w-full sm:w-48"
-      />
-      @if (searchTerm || selectedCategoriaId) {
+      @if (hayFiltros) {
         <p-button
           icon="pi pi-filter-slash"
           severity="secondary"
@@ -110,16 +104,21 @@
   </div>
 
   <!-- Transactions List -->
-  <div class="bg-white rounded-2xl border border-gray-200/70 overflow-hidden">
-    @if (isLoading) {
+  <div class="bg-white rounded-2xl border border-gray-200/70 overflow-hidden relative">
+    @if (isLoadingLista && ingresos.length === 0) {
       <div class="flex justify-center py-12">
         <i class="pi pi-spin pi-spinner text-3xl text-blue-500"></i>
       </div>
-    } @else if (ingresosFiltrados.length === 0) {
+    } @else if (ingresos.length === 0) {
       <div class="text-center py-12 text-gray-500">
         <i class="pi pi-inbox text-4xl mb-3"></i>
-        <p class="text-lg font-medium">No hay ingresos registrados</p>
-        <p class="text-sm mt-1">Registra tu primer ingreso haciendo clic en el botón "Nuevo ingreso"</p>
+        @if (hayFiltros) {
+          <p class="text-lg font-medium">No hay ingresos que coincidan</p>
+          <p class="text-sm mt-1">Prueba con otra búsqueda o categoría.</p>
+        } @else {
+          <p class="text-lg font-medium">No hay ingresos registrados</p>
+          <p class="text-sm mt-1">Registra tu primer ingreso haciendo clic en el botón "Nuevo ingreso"</p>
+        }
       </div>
     } @else {
       <div class="overflow-x-auto">
@@ -134,7 +133,7 @@
             </tr>
           </thead>
           <tbody>
-            @for (ingreso of ingresosFiltrados; track ingreso.ingresoId) {
+            @for (ingreso of ingresos; track ingreso.ingresoId) {
               <tr class="border-b border-gray-50 hover:bg-gray-50 transition-colors">
                 <td class="py-4 px-4">
                   <div class="flex items-center gap-3">
@@ -187,6 +186,24 @@
             }
           </tbody>
         </table>
+      </div>
+      @if (isLoadingLista) {
+        <div class="absolute inset-0 bg-white/60 flex items-center justify-center">
+          <i class="pi pi-spin pi-spinner text-2xl text-gray-500" aria-hidden="true"></i>
+        </div>
+      }
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-2 px-4 py-3 border-t border-gray-100">
+        <p class="text-sm text-gray-500 tabular-nums">{{ desde }}–{{ hasta }} de {{ total }}</p>
+        @if (total > tamano) {
+          <p-paginator
+            [first]="(pagina - 1) * tamano"
+            [rows]="tamano"
+            [totalRecords]="total"
+            [pageLinkSize]="5"
+            (onPageChange)="onPageChange($event)"
+            styleClass="!p-0 !bg-transparent"
+          />
+        }
       </div>
     }
   </div>
