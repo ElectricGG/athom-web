@@ -13,6 +13,8 @@ export interface Perfil {
   fechaProximoCobro: string | null;
   esTrialActivo: boolean;
   diasRestantesTrial: number;
+  /** False cuando la prueba o la suscripción terminó: el bot no responde y la web es de solo lectura. */
+  tieneAcceso: boolean;
 }
 
 export interface ActualizarPerfilRequest {

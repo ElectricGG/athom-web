@@ -18,7 +18,7 @@ https://miabot.app
 - Miembros familiares compartidos
 
 ## Planes
-- Gratis: 50 mensajes/semana, funciones básicas
+- Prueba gratis: 7 días con todo Premium, sin tarjeta
 - Premium: S/ 4.90/mes - Uso extendido, memoria inteligente, reportes avanzados
 ## Tecnología
 - Bot: WhatsApp Business API

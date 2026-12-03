@@ -42,8 +42,18 @@ export class DashboardLayoutComponent {
     return plan === 'premium' || plan === 'max';
   });
 
-  // Evita mostrar "Plan gratis" mientras el perfil todavía está cargando.
+  // Evita mostrar la etiqueta del plan mientras el perfil todavía está cargando.
   perfilCargado = computed(() => !!this.perfilService.perfil());
+
+  /** Sin prueba ni suscripción vigente: la web queda en solo lectura. */
+  sinAcceso = computed(() => this.perfilService.perfil()?.tieneAcceso === false);
+
+  etiquetaPlan = computed(() => {
+    const perfil = this.perfilService.perfil();
+    if (!perfil?.tieneAcceso) return 'Sin plan activo';
+    if (perfil.esTrialActivo) return 'Prueba Premium';
+    return perfil.planNombre ?? 'Premium';
+  });
 
   readonly grupos: GrupoMenu[] = [
     {

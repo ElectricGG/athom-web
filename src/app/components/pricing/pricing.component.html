@@ -2,7 +2,7 @@
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-20 lg:py-28">
     <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
       <h2 class="font-display font-extrabold tracking-[-0.025em] leading-[1.05] text-4xl sm:text-5xl max-w-2xl">
-        Empieza gratis. Pasa a Premium si lo necesitas.
+        Pruébalo 7 días gratis. Luego, S/ 4.90 al mes.
       </h2>
 
       <div class="inline-flex self-start md:self-auto rounded-full bg-white p-1 border border-tinta/10" role="group" aria-label="Forma de pago">
@@ -20,16 +20,17 @@
     </div>
 
     <div class="mt-12 grid gap-5 md:grid-cols-2">
-      <!-- Gratis -->
+      <!-- Prueba -->
       <div class="rounded-2xl bg-white border border-tinta/10 p-7 sm:p-9 flex flex-col">
-        <h3 class="text-xl font-semibold">Gratis</h3>
+        <h3 class="text-xl font-semibold">Prueba gratis</h3>
         <p class="mt-4 flex items-baseline gap-1.5">
           <span class="font-display font-extrabold text-5xl tracking-[-0.03em]">S/ 0</span>
+          <span class="text-gris">por 7 días</span>
         </p>
-        <p class="mt-2 text-gris">Hasta 50 mensajes por semana.</p>
+        <p class="mt-2 text-gris">Todo lo de Premium, sin tarjeta.</p>
 
         <ul class="mt-8 space-y-3 flex-1">
-          @for (feature of freeFeatures; track feature) {
+          @for (feature of trialFeatures; track feature) {
             <li class="flex gap-3">
               <i class="pi pi-check text-hoja mt-1" aria-hidden="true"></i>
               <span>{{ feature }}</span>
@@ -39,7 +40,7 @@
 
         <a routerLink="/register"
            class="mt-9 block text-center rounded-xl border border-tinta/20 hover:border-tinta/40 font-semibold py-3.5 transition-colors">
-          Crear cuenta gratis
+          Probar 7 días gratis
         </a>
       </div>
 
@@ -77,6 +78,6 @@
       </div>
     </div>
 
-    <p class="mt-6 text-sm text-gris">Puedes cancelar Premium cuando quieras.</p>
+    <p class="mt-6 text-sm text-gris">Al terminar la prueba, Mia deja de responder hasta que te suscribas. Tus datos se quedan guardados. Puedes cancelar Premium cuando quieras.</p>
   </div>
 </section>

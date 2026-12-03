@@ -28,15 +28,15 @@ export class PricingComponent {
     });
   }
 
-  freeFeatures = [
-    'Registro de gastos por texto',
-    'Mia recuerda tus últimas conversaciones',
-    'Resumen básico en la web',
-    'Soporte estándar'
+  trialFeatures = [
+    'Registro por texto, audio y foto de tu boleta',
+    'Presupuestos, deudas y recordatorios',
+    'Reportes y descarga en Excel',
+    'Sin tarjeta: al terminar, tú decides si te suscribes'
   ];
 
   premiumFeatures = [
-    'Más mensajes por semana',
+    'Hasta 100 mensajes por semana',
     'Registro con la foto de tu boleta',
     'Registro por audio',
     'Mia recuerda más de tus conversaciones',

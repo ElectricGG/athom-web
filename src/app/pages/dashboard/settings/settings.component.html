@@ -398,6 +398,18 @@
               <span class="font-semibold text-lg">{{ formatCurrency(perfil?.precioMensual ?? null) }}/mes</span>
             </div>
           </div>
+          @if (perfil?.esTrialActivo) {
+            <div class="mt-4 pt-4 border-t border-white/20">
+              <p class="text-sm text-white/70 mb-3">Al terminar la prueba, Mia deja de responder hasta que te suscribas.</p>
+              <p-button
+                label="Suscribirme ahora"
+                icon="pi pi-star"
+                styleClass="w-full"
+                [loading]="isCheckingOut"
+                (click)="obtenerPremium()"
+              />
+            </div>
+          }
           @if (!perfil?.esTrialActivo) {
             <div class="mt-4 pt-4 border-t border-white/20">
               <button
@@ -411,19 +423,18 @@
           }
         </div>
       } @else {
-        <div class="bg-white rounded-2xl p-6 border border-gray-200/70">
+        <div class="bg-white rounded-2xl p-6 border border-amber-300">
           <div class="flex items-center gap-2 mb-3">
-            <i class="pi pi-box text-gray-400"></i>
-            <span class="font-semibold text-gray-900">Plan Gratuito</span>
+            <i class="pi pi-lock text-amber-600"></i>
+            <span class="font-semibold text-gray-900">Sin plan activo</span>
           </div>
-          <p class="text-sm text-gray-500 mb-4">
-            Estás usando el plan gratuito con funciones limitadas.
+          <p class="text-sm text-gray-600 mb-4">
+            Tu periodo de prueba terminó. Suscríbete para que Mia vuelva a registrar tus gastos por WhatsApp y puedas editar tus datos aquí.
           </p>
           <div class="mt-4">
             <p-button
-              label="Mejorar a Premium"
+              label="Suscribirme a Premium · S/ 4.90/mes"
               icon="pi pi-star"
-             
               styleClass="w-full"
               [loading]="isCheckingOut"
               (click)="obtenerPremium()"

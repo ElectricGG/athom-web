@@ -102,7 +102,7 @@
         </span>
         <span class="flex-1 min-w-0">
           <span class="block font-semibold text-sm truncate">{{ userName$ | async }}</span>
-          <span class="block text-xs text-white/55 min-h-4">@if (perfilCargado()) { {{ esPremium() ? 'Premium' : 'Plan gratis' }} }</span>
+          <span class="block text-xs text-white/55 min-h-4">@if (perfilCargado()) { {{ etiquetaPlan() }} }</span>
         </span>
         <i class="pi pi-ellipsis-v text-white/50 text-sm" aria-hidden="true"></i>
       </button>
@@ -132,6 +132,21 @@
 
 <main class="lg:ml-64 min-h-screen bg-niebla text-tinta">
   <div class="pt-14 lg:pt-0">
+    @if (sinAcceso()) {
+      <div role="status" class="sticky top-14 lg:top-0 z-30 bg-amber-50 border-b border-amber-200 px-4 py-3">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-sm text-amber-900">
+          <p class="flex-1">
+            <span class="font-semibold">Tu periodo de prueba terminó.</span>
+            Puedes ver tus datos, pero para registrar o editar, y para que Mia te responda en WhatsApp, necesitas suscribirte.
+          </p>
+          <a routerLink="/dashboard/settings"
+            class="shrink-0 inline-flex items-center justify-center gap-2 rounded-lg bg-tinta px-4 py-2 font-semibold text-white hover:opacity-90
+                   focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tinta">
+            Suscribirme · S/ 4.90/mes
+          </a>
+        </div>
+      </div>
+    }
     <router-outlet></router-outlet>
   </div>
 </main>
