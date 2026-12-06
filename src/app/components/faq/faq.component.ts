@@ -13,7 +13,7 @@ export class FaqComponent {
     },
     {
       question: '¿Cómo funciona la prueba gratis?',
-      answer: 'Al crear tu cuenta tienes 7 días gratis con todo lo de Premium, sin tarjeta. Después, Premium cuesta S/ 4.90 al mes (precio de lanzamiento) e incluye registro por texto, foto y audio, reportes exportables, memoria inteligente y miembros familiares.'
+      answer: 'Al crear tu cuenta tienes 7 días gratis con todo lo de Premium, sin tarjeta. Después, Premium cuesta S/ 4.90 al mes e incluye registro por texto, foto y audio, reportes exportables, memoria inteligente y miembros familiares.'
     },
     {
       question: '¿Funciona con audios e imágenes?',
@@ -29,7 +29,7 @@ export class FaqComponent {
     },
     {
       question: '¿Tiene costo?',
-      answer: 'Los primeros 7 días son gratis. Después, Premium cuesta S/ 4.90 al mes (precio de lanzamiento). Si no te suscribes, Mia deja de responder, pero tus datos se quedan guardados y puedes verlos en la web. Puedes cancelar cuando quieras.'
+      answer: 'Los primeros 7 días son gratis. Después, Premium cuesta S/ 4.90 al mes. Si no te suscribes, Mia deja de responder, pero tus datos se quedan guardados y puedes verlos en la web. Puedes cancelar cuando quieras.'
     },
     {
       question: '¿Puedo exportar mis datos?',
